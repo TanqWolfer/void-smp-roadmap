@@ -167,7 +167,7 @@ const RULES=[
 ["Our normal world stays normal","Nothing from the new dimensions walks into it on its own."],
 ["You can skip everything new","Nothing you need is locked in a dimension."],
 ["Nothing beats netherite","New gear does different things. It doesn't have bigger numbers."],
-["You never fight for your stuff","If you die, your items wait in a grave that only you can open."],
+["Graves only in the new dimensions","If you die there, your items wait in a grave that only you can open. In our normal world nothing changes."],
 ["Diamonds stay the money","Shops use diamonds, netherite and ores. There won't be coins."],
 ["It all comes with the modpack","When a big update lands, everyone updates once and can join again."]
 ];
