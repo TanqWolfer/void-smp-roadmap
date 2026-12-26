@@ -10,7 +10,7 @@
 <meta property="og:title" content="The Void SMP in 2027">
 <meta property="og:description" content="Two new dimensions, a server railway, a beach town and something small every month. Walk through the whole year.">
 <meta property="og:url" content="https://tanqwolfer.github.io/void-smp-roadmap/">
-<meta property="og:image" content="https://tanqwolfer.github.io/void-smp-roadmap/preview.png">
+<meta property="og:image" content="https://tanqwolfer.github.io/void-smp-roadmap/preview.png?v=2">
 <meta property="og:image:alt" content="A snowy spawn with 2027 in gold blocks, a small house and a notice board">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="site/style.css">
+<link rel="stylesheet" href="site/style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#jan">Skip to January</a>
@@ -45,7 +45,6 @@
 				<fieldset class="pick" id="see">
 					<legend>What do you want to see?</legend>
 					<label><input type="radio" name="see" value="all" checked><span><canvas data-icon="all"></canvas>Everything</span></label>
-					<label><input type="radio" name="see" value="calm"><span><canvas data-icon="calm"></canvas>No fights</span></label>
 					<label><input type="radio" name="see" value="own"><span><canvas data-icon="own"></canvas>Just our normal world</span></label>
 				</fieldset>
 			</div>
@@ -63,17 +62,13 @@
 	</div>
 
 	<section class="dims" id="dimensions">
-		<div class="wrap head"><h2>Two new dimensions, and you can skip both</h2><p class="big">They're opposites on purpose. One wants to kill you, the other one can't.</p></div>
+		<div class="wrap head"><h2>Two new dimensions, and you can skip both</h2><p class="big">One wants to kill you. The other one is unknown.</p></div>
 		<div class="halves">
 			<div class="scene half" id="hollow"><canvas aria-hidden="true"></canvas></div>
-			<div class="scene half" id="drift"><canvas aria-hidden="true"></canvas></div>
+			<div class="scene half" id="unknown"><canvas aria-hidden="true"></canvas></div>
 		</div>
-		<table class="versus" id="versus" role="table" aria-label="The Hollow and The Drift next to each other"></table>
-		<div class="wrap isles">
-			<h3>What you find in The Drift</h3>
-			<ul id="isles"></ul>
-			<p>The Hollow has a page of its own, with every mob, boss and place. The link is in our announcements channel.</p>
-		</div>
+		<table class="versus" id="versus" role="table" aria-label="The Hollow and the unknown dimension next to each other"></table>
+		<p class="wrap after">The Hollow has a page of its own, with every mob, boss and place. The link is in our announcements channel.</p>
 	</section>
 
 	<section class="ideas" id="ideas">
@@ -109,9 +104,9 @@
 	<div class="wrap"><p>This is a plan and not a promise. Dates can move, and ideas can change.</p><p>Last changed on <span id="updated"></span></p><p><a href="#top">Back to today</a></p></div>
 </footer>
 <noscript><p class="noscript">This page draws a whole little world, so it needs JavaScript. You can also read <a href="plan.js">the plan as plain text</a>.</p></noscript>
-<script src="plan.js"></script>
-<script src="site/icons.js"></script>
-<script src="site/world.js"></script>
-<script src="site/page.js"></script>
+<script src="plan.js?v=2"></script>
+<script src="site/icons.js?v=2"></script>
+<script src="site/world.js?v=2"></script>
+<script src="site/page.js?v=2"></script>
 </body>
 </html>

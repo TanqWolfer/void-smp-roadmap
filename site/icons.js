@@ -3,15 +3,14 @@ const INK={k:'#1b1420',w:'#ffffff',l:'#d9dde6',g:'#8b8f9a',G:'#565a66',r:'#d8402
 const ICONS={
 chest:'............/..kkkkkkkk../.kttttttttk./.ktttttttTk./.kTTTTTTTTk./.kkkklykkkk./.kttklyktTk./.ktttkkttTk./.kttttttTTk./.kTTTTTTTTk./..kkkkkkkk../............',
 heart:'............/..kkk..kkk../.krrrkkrrrk./.krmrrrrrrk./.krmrrrrrRk./.krrrrrrrRk./..krrrrrRk../...krrrRk.../....krRk..../.....kk...../............/............',
+map:'............/.kkkkkkkkkk./.kssssssssk./.kssrrrrssk./.ksrrssrrsk./.ksssssrrsk./.kssssrrssk./.ksssrrsssk./.kssssssssk./.ksssrrsssk./.kSSSSSSSSk./.kkkkkkkkkk.',
 portal:'..kkkkkkkk../.kPPPPPPPPk./.kPeoeeoePk./.kPoeeooePk./.kPeeoeeoPk./.kPoeeyoePk./.kPeyoeeoPk./.kPeoeeoePk./.kPoeoeeoPk./.kPeeoeoePk./.kPPPPPPPPk./..kkkkkkkk..',
 train:'............/....kk....../....kgk.kkk./....kgk.kbk./.kkkkkkkkck./.krrrrrrkbk./.krmrrrrkbk./.krrrrrrrrk./.kRRRRRRRRk./.kkykkkkykk./..kyk..kyk../...k....k...',
 anchor:'.....kk...../....kllk..../....klgk..../.kkkkggkkkk./.klggggggGk./.kkkkggkkkk./....kggk..../.kk.kggk.kk./.kgkkggkkgk./.kggkggkgGk./..kgggggGk../...kkkkkk...',
-kite:'......k...../.....krk..../....krryk.../...krrryyk../..krrrryyyk./...kwwwbbk../....kwwbk.../.....kwk..../......k...../.....m....../....m......./...m........',
 moth:'..k......k../...k....k.../....k..k..../.kkk.kk.kkk./kspskttkspsk/kssskttksssk/ksoskttksosk/.kssktTkssk./..kkkttkkk../.kssktTkssk./..kk.kk.kk../............',
 sun:'.....kk...../...kkrrkk.../..krwrrwrk../.krrwrrwrrk./.krwwrrwwrk./.kkkkttkkkk./.....tt...../.....tt...../.....tT...../....ktTk..../.ssssssssss./.SsSSsSSsSS.',
 bell:'............/.....kk...../....kyyk..../...kylyYk.../...kylyYk.../..kylyyyYk../..kylyyyYk../..kyyyyyYk../.kyyyyyyyYk./.kYYYYYYYYk./..kkkyYkkk../.....kk.....',
 light:'....kkkk..../...krrrrk.../...kyywyk.../...kywyyk.../..kkkkkkkk../...kwwwwk.../...krrrRk.../...kwwwlk.../...krrrRk.../..kwwwwwlk../..krrrrrRk../..kkkkkkkk..',
-isle:'....n......./...nnn....../...nnn.kk.../....T.kook../....T.ktyk../.kkkkkkkkkk./.knnnnnnnNk./.kttttttTTk./..kttgttTk../...kggtGk.../....kgGk..../.....kk.....',
 cake:'......y...../......o...../......b...../......w...../..kkkkkkkk../.kwwwwwwwwk./.kwrwwrwwrk./.kwwwwwwwwk./.kssmssmssk./.kttttttttk./.kTTTTTTTTk./..kkkkkkkk..',
 egg:'............/.....kk...../....kwwk..../...kwmmwk.../..kwmmmmmk../..kyymyymk../.kmmmmmmmMk./.kcmccmccCk./.kccmccmcCk./.kmmmmmmMMk./..kmmmmMMk../...kkkkkk...',
 fish:'............/............/....kkkk..k./..kkbbbbkkbk/.kbbbbbbbbbk/kbwkbbbbbBBk/kbkkbbbbbbBk/.kbbbbbbbkBk/..kkbbbBk.kk/....kkkk..../............/............',
@@ -37,14 +36,12 @@ zip:'k.........../kkkk......../..kkkkk...../.....kkkkk../....kkk.kkkk/....k.k...
 chair:'..kkk......./..ktk......./..ktk......./..ktk......./..ktk......./..ktkkkkkk../..kttttttk../..kTTTTTTk../..ktkkkktk../..ktk..ktk../..kTk..kTk../..kkk..kkk..',
 /* small ones, 8 by 8: what kind of thing it is */
 own:'nnnnnnnn/nNnnNnnN/tNtntNtt/tttttttt/tTtttTtt/tttTtttt/tTtttttT/tttttTtt',
-calm:'......kk/....kkwk/...kwwlk/..kwllk./.kwllk../.kwlk.../.kkk..../k.......',
+unknown:'kkkkkkkk/kssrrssk/ksrssrsk/kssssrsk/ksssrssk/kssssssk/ksssrssk/kkkkkkkk',
 fight:'.....kkk/....kclk/...kclk./k.kclk../kkclk.../.ktk..../ktkkk.../kk......',
 all:'kkkkkkkk/kbbyykkk/kbbyyrrk/kooyyrrk/koonnrrk/kkonnppk/kkknnppk/kkkkkkkk',
-/* chapters: a lighthouse that is lit or dark, an island that is there or not */
+/* chapters: a lighthouse that is lit or dark */
 lit:'..kkkk../..kyyk../.kkkkkk./..kwwk../..krrk../..kwwk../.krrrrk./.kkkkkk.',
-dark:'..kkkk../..kGGk../.kkkkkk./..kGGk../..kggk../..kGGk../.kggggk./.kkkkkk.',
-up:'...nn.../...nn.../nnnnnnnn/NNNNNNNN/.tttttt./..tggt../...gg.../........',
-off:'...GG.../...GG.../GGGGGGGG/gggggggg/.GGGGGG./..GggG../...gg.../........'
+dark:'..kkkk../..kGGk../.kkkkkk./..kGGk../..kggk../..kGGk../.kggggk./.kkkkkk.'
 };
 /* puts a picture on a canvas in its own size; css makes it bigger */
 const icon=(cv,name)=>{const m=ICONS[name].split('/');cv.width=m[0].length;cv.height=m.length;const g=cv.getContext('2d');m.forEach((r,y)=>[...r].forEach((k,x)=>{if(INK[k]){g.fillStyle=INK[k];g.fillRect(x,y,1,1)}}))};

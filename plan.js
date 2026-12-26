@@ -2,15 +2,15 @@
    This is the only file you need for changing the roadmap. Open it on GitHub, click the pencil,
    change a text between the quotes and press "Commit changes". The page follows about a minute later.
 
-   for: 'own'   = our normal world, no new dimension needed
-        'calm'  = The Drift, new but nobody fights
-        'fight' = The Hollow
+   for: 'own'     = our normal world, no new dimension needed
+        'fight'   = The Hollow
+        'unknown' = the second dimension, which stays unknown for now
    "lead" is the big thing of a month, "more" is everything else.
    If someone hides the lead of a month, the first thing under "more" takes its place.
    A link looks like this: [the words people see](https://the-address) */
 const YEAR=[
 {id:'jan',name:'January',title:'Getting ready',icon:'chest',bg:'#dfe9f5',ink:'#1c2740',pop:'#2456a6',
- lead:{for:'own',name:'Two votes.',text:"The Hollow comes first, then The Drift. If you say yes, we start building. If you say no, our normal world gets that time instead."},
+ lead:{for:'own',name:'The big vote.',text:"The Hollow, yes or no? If you say yes, we start building. If you say no, our normal world gets that time instead."},
  more:[
   {for:'own',name:'Time capsule',when:'January 31',text:"Put in one item and a letter to yourself. We bury it together, and nobody opens it before December."},
   {for:'own',name:'Graves',asked:1,text:"When you die, your stuff waits for you in a grave."},
@@ -44,11 +44,9 @@ const YEAR=[
   {for:'own',icon:'fish',name:'Fishing week',text:"Our own sea still has water in it. The biggest catch wins, and so does the strangest."},
   {for:'own',name:'Station tour',text:"We ride the whole railway together and vote for the best station."}]},
 
-{id:'jun',name:'June',title:'The Drift opens',icon:'kite',bg:'#a9dcfa',ink:'#0d2a47',pop:'#a8231a',own:{bg:'#f9b98a',ink:'#3a1a12',pop:'#7a1f5c'},
- dim:['The Drift',1,2],
- lead:{for:'calm',name:'Up into the sky.',text:"Bright islands that move every week, so it's never the same place twice. Nothing up there attacks you, and if you fall, the wind carries you home with all your stuff."},
+{id:'jun',name:'June',title:'The unknown dimension',icon:'map',bg:'#ecdcb2',ink:'#33240f',pop:'#9c2f1b',own:{bg:'#f9b98a',ink:'#3a1a12',pop:'#7a1f5c'},
+ lead:{for:'unknown',name:'A second portal opens.',text:"What's on the other side is unknown. You find out when you walk through."},
  more:[
-  {for:'calm',name:'Kites for everyone',text:"That's how you get around. Pick your colours and jump."},
   {for:'own',icon:'fire',name:'The longest day',when:'June 21',text:"We sit around a campfire until the sun is gone and tell stories in voice chat."},
   {for:'own',name:'Half-time',text:"What's good, what's annoying, what's missing? You can still change the second half of the year."}]},
 
@@ -79,12 +77,10 @@ const YEAR=[
   {for:'own',icon:'pumpkin',name:'Trick or treat',when:'October 31',text:"Put a pumpkin at your door and a full chest behind it. We go from base to base."},
   {for:'fight',name:'Catch-up weekend',text:"Late to The Hollow? We help you through the first four chapters."}]},
 
-{id:'nov',name:'November',title:'A piece of sky for everyone',icon:'isle',bg:'#1c2466',ink:'#eef0ff',pop:'#9ff0cb',own:{bg:'#d9c6a6',ink:'#2f2212',pop:'#7c2d12'},
- dim:['The Drift',2,2],
- lead:{for:'calm',name:'Your own island.',text:"The Hanging Orchard and the Star Reef join The Drift, and everyone gets a small island to build on. It's yours, and it never floats away."},
+{id:'nov',name:'November',title:'The big dinner',icon:'pie',bg:'#d9c6a6',ink:'#2f2212',pop:'#7c2d12',
+ lead:{for:'own',name:'Everyone brings one dish.',text:"We eat together at spawn and look at everything we built this year."},
  more:[
-  {for:'calm',name:'Open islands',text:"One evening when everybody can land on everybody's island."},
-  {for:'own',icon:'pie',name:'The big dinner',text:"Everyone brings one dish to spawn. We eat, and we look at everything we built this year."}]},
+  {for:'unknown',name:'More of the unknown',text:"The second dimension gets bigger. By then you'll know what it is."}]},
 
 {id:'dec',name:'December',title:'One year old',icon:'cake',bg:'#8f1c2c',ink:'#fff0e2',pop:'#ffd76a',
  lead:{for:'own',name:'Happy birthday.',when:'December 1',text:"The server opened on December 1, 2026. We celebrate with fireworks and a cake you can walk on."},
@@ -115,27 +111,20 @@ const IDEAS=[
 ['chair','Chairs',"Sit on stairs and slabs. That's the whole idea."]
 ];
 
-/* The Hollow | question | The Drift */
+/* question | The Hollow | the second dimension */
 const VERSUS=[
-["What is it?","Our Overworld, after it died","Islands in the sky that move every week"],
-["Does anything attack you?","Yes, almost everything","No, nothing"],
-["What if you die?","Your stuff waits in a grave only you can open","You can't. If you fall, the wind carries you home"],
-["What do you do there?","Hunt bosses, search ruins, relight lighthouses","Fly kites, follow animals, build on your own island"],
-["How big is it?","10 biomes, 24 mobs and 16 bosses","4 kinds of islands, 12 animals and no bosses"],
-["What can you take home?","18 hidden items, blocks and decorations","Plants, blocks and decorations"],
-["When?","March to October, in 5 chapters","June and November, in 2 parts"],
-["Is it decided?","You're voting on it now","Not yet. You vote on it in January"]
-];
-
-const ISLES=[
-['meadow','Kite Meadows','June',"Wide green islands with wind on every side. This is where you learn to fly."],
-['falls','Waterfall Isles','June',"The water runs off the edge and never lands. Swim up it to reach the next island."],
-['orchard','The Hanging Orchard','November',"The trees grow upside down under the islands. Pick the fruit as you fly past."],
-['reef','The Star Reef','November',"At night the coral lights up, and so do the fish that swim through the air."]
+["What is it?","Our Overworld, after it died","Unknown"],
+["Does anything attack you?","Yes, almost everything","Unknown"],
+["What if you die?","Your stuff waits in a grave only you can open","Your stuff waits for you there too"],
+["What do you do there?","Hunt bosses, search ruins, relight lighthouses","Unknown"],
+["How big is it?","10 biomes, 24 mobs and 16 bosses","Unknown"],
+["What can you take home?","18 hidden items, blocks and decorations","Unknown"],
+["When?","March to October, in 5 chapters","June, and more in November"],
+["Is it decided?","You're voting on it now","Not yet"]
 ];
 
 const RULES=[
-["Our normal world stays normal","Nothing from The Hollow or The Drift walks into it on its own."],
+["Our normal world stays normal","Nothing from the new dimensions walks into it on its own."],
 ["You can skip everything new","Nothing you need is locked in a dimension."],
 ["Nothing beats netherite","New gear does different things. It doesn't have bigger numbers."],
 ["You never fight for your stuff","If you die, your items wait in a grave that only you can open."],

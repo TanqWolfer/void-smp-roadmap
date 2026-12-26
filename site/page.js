@@ -3,15 +3,15 @@ if(typeof YEAR==='undefined'||typeof UPDATED==='undefined')document.querySelecto
 else{
 /* a < or & in the plan stays a normal letter, and [words](address) becomes a link */
 const safe=v=>typeof v==='string'?v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;').replace(/\[([^\]]+)\]\((#[a-z]+|https:\/\/[^\s)]+)\)/g,'<a href="$2">$1</a>'):(v&&typeof v==='object'&&Object.keys(v).forEach(k=>v[k]=safe(v[k])),v);
-[YEAR,IDEAS,VERSUS,ISLES,RULES,SAY].forEach(safe);
+[YEAR,IDEAS,VERSUS,RULES,SAY].forEach(safe);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],SW=World.SW,G=World.G,clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const keep={get(k){try{return localStorage.getItem('void-2027-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('void-2027-'+k,v)}catch{}}};
 const draw=box=>box.querySelectorAll('canvas[data-icon]').forEach(c=>icon(c,c.dataset.icon));
 const pic=n=>`<canvas data-icon="${n}" aria-hidden="true"></canvas>`;
-const WHERE={own:'In our normal world',calm:'In The Drift',fight:'In The Hollow'};
+const WHERE={own:'In our normal world',unknown:'In the unknown dimension',fight:'In The Hollow'};
 
 /* ---------- what someone wants to see ---------- */
-const SEE={all:['own','calm','fight'],calm:['own','calm'],own:['own']};
+const SEE={all:['own','unknown','fight'],own:['own']};
 let see=SEE[keep.get('see')]?keep.get('see'):'all';
 const everything=YEAR.flatMap(m=>[m.lead,...m.more]);
 const view=m=>{const ok=x=>SEE[see].includes(x.for),all=[m.lead,...m.more],open=all.filter(ok),whole=ok(m.lead),first=open[0];
@@ -23,13 +23,13 @@ const now=new Date(),nowMonth=now.getFullYear()===2027?now.getMonth():-1;
 const days=Math.ceil((new Date(2027,0,1)-now)/864e5);
 
 /* ---------- little pictures: they don't move, and every pixel is the same size ---------- */
-const ALT=Array(14).fill('alt'),SPOTS={meadow:[6,36,-52],falls:[6,112,-28],orchard:[11,94,-12],reef:[11,148,-66]};
+const ALT=Array(14).fill('alt');
 const snaps=box=>box.querySelectorAll('canvas[data-at]').forEach(c=>{const p=c.parentNode,D=devicePixelRatio||1,z=Math.max(1,Math.round(p.clientWidth/140*D)/D),w=Math.ceil(p.clientWidth/z),h=Math.ceil(p.clientHeight/z),[x,y]=c.dataset.at.split(',').map(Number);
-	if(!w||!h)return;c.width=w;c.height=h;c.style.width=w*z+'px';c.style.height=h*z+'px';World.paint(c.getContext('2d'),x-w/2,y-h/2,w,h,3.2,null,'alt'in c.dataset?ALT:undefined)});
+	if(!w||!h)return;c.width=w;c.height=h;c.style.width=w*z+'px';c.style.height=h*z+'px';World.paint(c.getContext('2d'),x-w/2,y-h/2,w,h,3.2)});
 
 /* ---------- the twelve months ---------- */
 const edge=(c,s)=>{let r='';for(let i=0;i<60;i++){const h=[0,0,1,1,1,2][Math.floor(World.rnd(i,s,3)*6)];if(h)r+=`<rect x="${i*16}" y="${32-h*16}" width="16" height="${h*16}"/>`}return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="32" fill="${c}" shape-rendering="crispEdges">${r}</svg>`)}")`};
-const meter=([name,n,of])=>{const hollow=name==='The Hollow';return`<p class="meter"><i>${Array.from({length:of},(_,i)=>pic(hollow?(i<n?'lit':'dark'):(i<n?'up':'off'))).join('')}</i><span>${name}, ${hollow?'chapter':'part'} ${n} of ${of}, if you vote yes</span></p>`};
+const meter=([name,n,of])=>`<p class="meter"><i>${Array.from({length:of},(_,i)=>pic(i<n?'lit':'dark')).join('')}</i><span>${name}, chapter ${n} of ${of}, if you vote yes</span></p>`;
 const names=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
 const month=(m,i)=>{const v=view(m);return`<article class="month" id="${m.id}" style="--bg:${v.c.bg};--ink:${v.c.ink};--pop:${v.c.pop};--edge:${edge(v.c.bg,i).replace(/"/g,'&quot;')}"><div class="wrap">
 	<div><p class="m">${m.name}</p><h2>${v.title}</h2>
@@ -40,7 +40,7 @@ const month=(m,i)=>{const v=view(m);return`<article class="month" id="${m.id}" s
 const card=(m,i)=>{const v=view(m);return`<li><a class="card" href="#${m.id}"><span class="pic"><canvas data-at="${(i+1)*SW+World.spot(i+1)[0]},${World.spot(i+1)[1]-7}" aria-hidden="true"></canvas>${i===nowMonth?'<span class="now">Now</span>':''}</span><span class="m">${m.name}</span><span class="t">${v.title}</span></a></li>`};
 const fill=()=>{
 	const n=everything.filter(x=>SEE[see].includes(x.for)).length,all=everything.length;
-	$('#count').textContent=see==='all'?`${all} things are planned. ${everything.filter(x=>x.for==='own').length} of them happen in our normal world.`:see==='calm'?`${n} of the ${all} planned things have no fights. The Hollow is hidden.`:`${n} of the ${all} planned things happen in our normal world. Both dimensions are hidden.`;
+	$('#count').textContent=see==='all'?`${all} things are planned. ${everything.filter(x=>x.for==='own').length} of them happen in our normal world.`:`${n} of the ${all} planned things happen in our normal world. Both dimensions are hidden.`;
 	$('#cards').innerHTML=YEAR.map(card).join('');$('#months').innerHTML=YEAR.map(month).join('');draw($('#months'));
 	$('#hotbar').innerHTML=YEAR.map((m,i)=>`<a href="#${m.id}"${i===nowMonth?' class="now"':''} aria-label="${m.name}: ${view(m).title}">${pic(view(m).icon)}${m.name.slice(0,3)}</a>`).join('');draw($('#hotbar'));
 	snaps($('#cards'));articles=$$('.month');slots=$$('#hotbar a');at=-1};
@@ -49,9 +49,7 @@ let articles=[],slots=[],at=-1;
 /* ---------- the other parts ---------- */
 $('#today').innerHTML=days>0?`<strong>${days===1?'It starts tomorrow':`It starts in ${days} days`}</strong><a href="#jan">Go to January</a>`:nowMonth>=0?`<strong>It's ${YEAR[nowMonth].name}</strong><a href="#${YEAR[nowMonth].id}">See what's on this month</a>`:'<strong>2027 is over</strong><a href="#dec">See how it ended</a>';
 {const h=YEAR[2],d=YEAR[5],s=$('#versus').style;Object.entries({hb:h.bg,hi:h.ink,hp:h.pop,db:d.bg,di:d.ink,dp:d.pop}).forEach(([k,v])=>s.setProperty('--'+k,v))}
-$('#versus').innerHTML=`<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">The Hollow</th><th role="columnheader" scope="col">The Drift</th></tr></thead><tbody role="rowgroup">${VERSUS.map(([q,a,b])=>`<tr role="row"><th role="rowheader" scope="row">${q}</th><td role="cell">${a}</td><td role="cell">${b}</td></tr>`).join('')}</tbody>`;
-$('#isles').innerHTML=ISLES.map(([k,n,w,t])=>`<li><div class="pic"><canvas data-at="${SPOTS[k]?SPOTS[k][0]*SW+SPOTS[k][1]:0},${SPOTS[k]?G+SPOTS[k][2]:G}" data-alt aria-hidden="true"></canvas></div><b>${n}</b><p>${t} Opens in ${w}.</p></li>`).join('');
-snaps($('#isles'));
+$('#versus').innerHTML=`<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">The Hollow</th><th role="columnheader" scope="col">Unknown</th></tr></thead><tbody role="rowgroup">${VERSUS.map(([q,a,b])=>`<tr role="row"><th role="rowheader" scope="row">${q}</th><td role="cell">${a}</td><td role="cell"${b==='Unknown'?' class="un"':''}>${b}</td></tr>`).join('')}</tbody>`;
 $('#stone').innerHTML=RULES.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
 $('#say').innerHTML=SAY.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
 $('#updated').textContent=UPDATED;
@@ -71,7 +69,7 @@ three();
 
 /* ---------- pictures that fit their box in whole pixels ---------- */
 const stage=(box,wide)=>{const s={box,cv:box.querySelector('canvas'),bar:box.querySelector('.hotbar'),w:0,h:0,z:0,low:0,seen:false};s.ctx=s.cv.getContext('2d');s.fit=()=>{const r=box.getBoundingClientRect(),D=devicePixelRatio||1,z=clamp(wide?Math.ceil(r.width/wide*D)/D:Math.min(Math.round(r.height/104*D),Math.floor(r.width/148*D))/D,1,8),w=Math.ceil(r.width/z),h=Math.ceil(r.height/z);s.low=h-(s.bar?(r.bottom-s.bar.getBoundingClientRect().top)/z+3:8);if(w!==s.w||h!==s.h||z!==s.z){s.z=z;s.w=s.cv.width=w;s.h=s.cv.height=h;s.cv.style.width=w*z+'px';s.cv.style.height=h*z+'px'}};s.fit();return s};
-const hero=stage($('#hero')),win=stage($('#window')),end=stage($('#end')),hollow=stage($('#hollow'),160),drift=stage($('#drift'),160),stages=[hero,win,end,hollow,drift];
+const hero=stage($('#hero')),win=stage($('#window')),end=stage($('#end')),hollow=stage($('#hollow'),160),unknown=stage($('#unknown'),160),stages=[hero,win,end,hollow,unknown];
 const eye=new IntersectionObserver(l=>l.forEach(e=>{const s=stages.find(s=>s.box===e.target);s.seen=e.isIntersecting;stale=true}),{rootMargin:'80px'});stages.forEach(s=>eye.observe(s.box));
 
 /* ---------- moving ---------- */
@@ -91,7 +89,7 @@ const frame=t=>{requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000
 	if(still&&!stale)return;
 	if(hero.seen){if(!still){heroX+=dt*17;if(heroX>World.WIDTH-125)heroX=90}scene(hero,heroX,{x:heroX,moving:!still,left:false})}
 	if(hollow.seen)half(hollow,3,G-hollow.h*.76,95+Math.min(54,hollow.w/2-13)*Math.sin(T*.16-.9),Math.cos(T*.16-.9));
-	if(drift.seen)half(drift,6,G-20-drift.h*.6,92+Math.min(56,drift.w/2-14)*Math.sin(T*.24+3.4),Math.cos(T*.24+3.4));
+	if(unknown.seen)half(unknown,6,G-Math.max(unknown.h*.8,64),96+Math.min(54,unknown.w/2-13)*Math.sin(T*.16+3.6),Math.cos(T*.16+3.6));
 	if(end.seen){const x=SW*13+112;World.paint(end.ctx,clamp(x-end.w/2,0,World.WIDTH-end.w),G-end.h*.62,end.w,end.h,T,{x:SW*13+53,moving:false,left:false})}
 	stale=false};
 
@@ -100,7 +98,7 @@ const change=v=>{if(v===see)return;const a=articles.find(a=>a.getBoundingClientR
 	see=v;keep.set('see',v);old=World.shown;World.show(modes());wipe=0;fill();stale=true;$(`#see input[value=${v}]`).checked=true;if(id)scrollBy({top:document.getElementById(id).getBoundingClientRect().top-y,behavior:'instant'})};
 $('#see').addEventListener('change',e=>change(e.target.value));
 document.addEventListener('click',e=>{if(e.target.closest('[data-all]'))change('all')});
-let wait;addEventListener('resize',()=>{stages.forEach(s=>s.fit());stale=true;clearTimeout(wait);wait=setTimeout(()=>{snaps($('#cards'));snaps($('#isles'))},150)});
+let wait;addEventListener('resize',()=>{stages.forEach(s=>s.fit());stale=true;clearTimeout(wait);wait=setTimeout(()=>snaps($('#cards')),150)});
 $(`#see input[value=${see}]`).checked=true;World.show(modes());fill();stages.forEach(s=>s.fit());walkX=aim();
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
 requestAnimationFrame(frame);
