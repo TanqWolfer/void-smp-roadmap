@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Void SMP in 2027</title>
-<meta name="description" content="Our roadmap for 2027: two new dimensions, a server railway, a beach town and something small every month.">
+<meta name="description" content="Every month one big thing comes to our Minecraft server, and the players pick it. See all the choices for 2027.">
 <meta name="theme-color" content="#1f2f5c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Void SMP in 2027">
-<meta property="og:description" content="Two new dimensions, a server railway, a beach town and something small every month. Walk through the whole year.">
+<meta property="og:description" content="Every month one big thing comes to the server, and you pick it. Walk through the year and see all the choices.">
 <meta property="og:url" content="https://tanqwolfer.github.io/void-smp-roadmap/">
-<meta property="og:image" content="https://tanqwolfer.github.io/void-smp-roadmap/preview.png?v=2">
+<meta property="og:image" content="https://tanqwolfer.github.io/void-smp-roadmap/preview.png?v=3">
 <meta property="og:image:alt" content="A snowy spawn with 2027 in gold blocks, a small house and a notice board">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="site/style.css?v=2">
+<link rel="stylesheet" href="site/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#jan">Skip to January</a>
@@ -33,22 +33,16 @@
 	<section class="intro">
 		<div>
 			<h1><span>The Void SMP</span> in 2027</h1>
-			<p class="big">Two new dimensions, a server railway, a beach town and something small every month. This is what we want to do with the server, and your votes decide a lot of it.</p>
+			<p class="big">Every month one big thing comes to the server, and you pick it. There are three choices, and the one with the most votes gets built.</p>
 		</div>
 		<div class="today" id="today"></div>
+		<ul class="how" id="how"></ul>
 	</section>
 
 	<section class="year" id="year">
 		<div class="wrap">
-			<div class="head">
-				<h2>The whole year</h2>
-				<fieldset class="pick" id="see">
-					<legend>What do you want to see?</legend>
-					<label><input type="radio" name="see" value="all" checked><span><canvas data-icon="all"></canvas>Everything</span></label>
-					<label><input type="radio" name="see" value="own"><span><canvas data-icon="own"></canvas>Just our normal world</span></label>
-				</fieldset>
-			</div>
-			<p class="count" id="count" aria-live="polite"></p>
+			<h2>The whole year</h2>
+			<p class="big">These are the choices for every month. Click one to see more.</p>
 			<ol class="cards" id="cards"></ol>
 		</div>
 	</section>
@@ -62,7 +56,7 @@
 	</div>
 
 	<section class="dims" id="dimensions">
-		<div class="wrap head"><h2>Two new dimensions, and you can skip both</h2><p class="big">One wants to kill you. The other one is unknown.</p></div>
+		<div class="wrap head"><h2>Two new dimensions, if you want them</h2><p class="big">One wants to kill you. The other one is unknown. Neither of them comes without your votes, and you can skip both.</p></div>
 		<div class="halves">
 			<div class="scene half" id="hollow"><canvas aria-hidden="true"></canvas></div>
 			<div class="scene half" id="unknown"><canvas aria-hidden="true"></canvas></div>
@@ -73,15 +67,9 @@
 
 	<section class="ideas" id="ideas">
 		<div class="wrap">
-			<h2>Ideas without a date</h2>
-			<p class="big">The three with the most votes come in February. Pick your three, copy them and post them in mod-requests.</p>
+			<h2>The small ideas</h2>
+			<p class="big" id="when"></p>
 			<ul class="notes" id="notes"></ul>
-			<div class="mine">
-				<p id="mine-label">Your three</p>
-				<div class="slots" id="slots" aria-hidden="true"></div>
-				<button class="btn" id="copy" type="button">Copy my three</button>
-				<p id="copied" role="status"></p>
-			</div>
 		</div>
 	</section>
 
@@ -91,22 +79,15 @@
 			<ul class="stone" id="stone"></ul>
 		</div>
 	</section>
-
-	<section class="say">
-		<div class="wrap">
-			<h2>You decide a lot of this</h2>
-			<ul id="say"></ul>
-		</div>
-	</section>
 </main>
 <footer>
 	<div class="scene end" id="end"><canvas aria-hidden="true"></canvas></div>
 	<div class="wrap"><p>This is a plan and not a promise. Dates can move, and ideas can change.</p><p>Last changed on <span id="updated"></span></p><p><a href="#top">Back to today</a></p></div>
 </footer>
 <noscript><p class="noscript">This page draws a whole little world, so it needs JavaScript. You can also read <a href="plan.js">the plan as plain text</a>.</p></noscript>
-<script src="plan.js?v=2"></script>
-<script src="site/icons.js?v=2"></script>
-<script src="site/world.js?v=2"></script>
-<script src="site/page.js?v=2"></script>
+<script src="plan.js?v=3"></script>
+<script src="site/icons.js?v=3"></script>
+<script src="site/world.js?v=3"></script>
+<script src="site/page.js?v=3"></script>
 </body>
 </html>

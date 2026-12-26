@@ -1,7 +1,7 @@
 /* ---------- the world ----------
    One long piece of land: today, then January to December, then the edge of the world.
-   Every month is 24 blocks wide. A month with a dimension has two versions: "own" (our normal
-   world) and "alt" (The Hollow or the unknown dimension). Everything is drawn here, there are no image files. */
+   Every month is 24 blocks wide. A month with a choice in another dimension has two versions: "own" (our
+   normal world) and "alt" (what is behind the portal). Everything is drawn here, there are no image files. */
 const World=(()=>{
 const SW=192,WH=288,G=176,COUNT=14,F=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,smooth=k=>k*k*(3-2*k);
@@ -131,6 +131,9 @@ const notes=(x,y,t,c)=>{for(let i=0;i<3;i++){const q=(t*.35+i/3)%1;g.globalAlpha
 const listener=(x,y,t)=>{x=F(x);const s=Math.round(Math.sin(t*.7)),a='#dbe6e8',b='#b4c5c9',c='#8ea3a9';R(x,y-12,3,12,b);R(x+5,y-12,3,12,c);R(x-1,y-24,10,13,b);R(x+6,y-24,3,13,c);R(x-3,y-23,2,17,b);R(x+9,y-23,2,17,c);R(x-3,y-6,2,3,a);R(x+9,y-6,2,3,b);R(x+s,y-34,8,10,a);R(x+s+6,y-34,2,10,b);R(x+s+1,y-31,6,1,c);R(x+s+2,y-28,4,3,'#1c282d');R(x+s-2,y-32,2,4,b);R(x+s+8,y-32,2,4,c)};
 const twinkle=(n,x0,x1,y0,y1,t,seed,cs=['#ffffff'])=>{for(let i=0;i<n;i++){const a=rnd(i,1,seed),b=rnd(i,2,seed);g.globalAlpha=.35+.65*Math.abs(Math.sin(t*(.4+a)+i));R(x0+a*(x1-x0),y0+b*(y1-y0),1,1,cs[i%cs.length])}g.globalAlpha=1};
 const dash=(pts,c)=>{let n=0;for(let i=1;i<pts.length;i++){const[x,y]=pts[i-1],[X,Y]=pts[i],l=Math.max(Math.abs(X-x),Math.abs(Y-y));for(let k=0;k<l;k++,n++)if(n%7<4)R(x+(X-x)*k/l,y+(Y-y)*k/l,2,2,c)}};
+const balloon=(x,y)=>{x=F(x);y=F(y);for(let j=-10;j<10;j++){const w=j<3?Math.round(Math.sqrt(106-j*j)):Math.round(9.8-(j-3)*1.05);for(let s=0;s<5;s++){const a=x-w+Math.round((w*2+1)*s/5),b=x-w+Math.round((w*2+1)*(s+1)/5),c=s%2?'#ffe07a':'#d8402f';R(a,y+j,b-a,1,s===4?dark(c,.2):s?c:pale(c,.18))}}
+	R(x-3,y+10,7,1,'#8f2118');line(x-3,y+11,x-3,y+16,'#4a3425');line(x+3,y+11,x+3,y+16,'#4a3425');R(x-1,y+12,3,4,'#c98d62');R(x-1,y+12,3,1,'#3a2618');R(x-4,y+16,9,6,'#a87443');R(x-4,y+16,9,1,'#e0b27c');R(x-4,y+19,9,1,'#7d5231')};
+const arrows=(x,y)=>{R(x,y-25,2,25,'#5d4029');R(x-5,y-24,12,5,'#c99460');R(x+7,y-23,1,3,'#c99460');R(x-5,y-24,12,1,'#ecc391');R(x-3,y-22,8,1,'#6b4a2f');R(x-6,y-17,12,5,'#b07a48');R(x-7,y-16,1,3,'#b07a48');R(x-6,y-17,12,1,'#d8a56c');R(x-4,y-15,8,1,'#5d4029')};
 const hop=(u,st)=>{for(let i=0;i<st.length;i++){const[a,b,y]=st[i];if(u<=b){if(u>=a||!i)return y;const q=st[i-1],k=(u-q[1])/(a-q[1]);return q[2]+(y-q[2])*smooth(k)-9*Math.sin(3.1416*k)}}return st[st.length-1][2]};
 
 /* ---------- the months ---------- */
@@ -150,7 +153,7 @@ const S=[
 /* February */
 {own:{p:P.feb,land:run([[24,0]]),at:[90,G-22],still(){bare(6,G,34,'#6d4f4c',2);bare(186,G,30,'#6d4f4c',4);[1,2,8,9,14,15,21].forEach(c=>{for(let i=0;i<8;i++)R(c*8+i,G,1,3+rnd(c*8+i,2)*2,'#fbf7fb')});
 	for(let i=18;i<168;i+=6){R(i,G,5,3,rnd(i,3)<.5?'#9a949c':'#b0a9b0');R(i,G,5,1,'#c9c2c8');R(i+5,G,1,3,'#7a747c')}
-	stall(20,G,'#d9486b',[['backpack',2],['camera',16]]);stall(74,G,'#2b9aa0',[['balloon',2],['fish',16]]);stall(128,G,'#e2862a',[['radio',2],['roller',16]]);[10,64,118,172].forEach(x=>R(x,G-46,2,46,'#5d4029'));spr(ICONS.heart,83,G-46);
+	stall(20,G,'#d9486b',[['backpack',2],['camera',16]]);stall(74,G,'#2b9aa0',[['hat',2],['fish',16]]);stall(128,G,'#e2862a',[['radio',2],['roller',16]]);[10,64,118,172].forEach(x=>R(x,G-46,2,46,'#5d4029'));spr(ICONS.heart,83,G-46);
 	man(53,G,'#3f8fe0',1,{left:1});man(107,G,'#6a3fa8',2);man(161,G,'#5aa83a',3,{left:1});spr(CAT,176,G-9)},
 	live(t){bulbs(11,G-45,65,G-45,2.4,WARM,t);bulbs(65,G-45,119,G-45,2.4,WARM,t+2);bulbs(119,G-45,173,G-45,2.4,WARM,t+4)}}},
 /* March */
@@ -162,12 +165,12 @@ alt:{kind:'hollow',p:P.ash,land:run([[5,0],[5,-1],[6,-2],[4,-1],[4,0]]),fall:'as
 	live(t){[[79,208],[103,210],[128,209]].forEach(([x,y],i)=>glow(x,y,15,'#4fe0c0',.09+.03*Math.sin(t*1.4+i)));glow(76,G-57,18,'#ffd070',.12);beam(80,G-57,1,70,.16,'#ffd98a');beam(72,G-57,-1,50,.16,'#ffd98a')},
 	fore(t){const b=96+((t*9)%84);for(let x=96;x<176;x++){const y=G+8*this.land[F(x/8)],q=Math.max(0,1-Math.abs(x-b)/9),h=4+rnd(x,1,8)*5+q*6;R(x+Math.round(Math.sin(t*1.3+x*.18)*.9),y-h,1,h,['#c9a985','#a8876a','#8a6b56'][F(rnd(x,2,8)*3)])}if((t%5)<3.4){const y=G+8*this.land[F(clamp(b,96,175)/8)]-9;R(b-2,y,1,1,'#ff6a3d');R(b+2,y,1,1,'#ff6a3d')}}}},
 /* April */
-{own:{p:P.apr,land:run([[8,0],[1,1],[1,3],[4,4],[1,3],[1,1],[8,0]]),walk:run([[24,0]]),fall:'petals',at:[92,G-18],ride:'train',from:48,to:184,under(){water(66,G+17,60,G+40,'#3b9be0')},still(v){
+{own:{p:P.apr,land:run([[8,0],[1,1],[1,3],[4,4],[1,3],[1,1],[8,0]]),walk:run([[24,0]]),fall:'petals',at:[92,G-18],ride:'train',from:48,to:184,under(){water(66,G+17,60,G+40,'#3b9be0')},still(v){arrows(8,G);
 	R(18,G-6,44,6,'#a7adb8');R(18,G-6,44,1,'#d5dae2');for(let i=26;i<62;i+=9)R(i,G-5,1,5,'#80868f');house(22,G-6,34,18,{wall:'#f3e4c6',roof:'#c8473b',door:14,doorc:'#3f7f8a',win:[[5,5],[23,5]],glass:'#cfeef4'});disc(39,G-32,4,'#fffdf4');R(39,G-35,1,4,'#2a2028');R(39,G-32,3,1,'#2a2028');
 	oak(144,G,'#f7a3c4','#ffd9e8','#d9709f',14,4,'#5d4038');oak(172,G,'#f48db4','#ffc9de','#cf5f92',10,5,'#5d4038');tufts(v,128,190,'#6cb035',3);flowers(v,130,190,['#ff6a5a','#ffd44a','#ffffff'],9,.16);
 	R(60,G,72,3,'#9a6a40');R(60,G,72,1,'#c08a54');for(let x=70;x<126;x+=12){const y=G+8*v.land[F(x/8)];R(x,G+3,2,y-G-3,'#7d5231')}line(70,G+4,82,G+16,'#7d5231');line(82,G+4,94,G+20,'#7d5231');line(94,G+4,106,G+20,'#7d5231');line(106,G+4,118,G+16,'#7d5231');
 	for(let x=16;x<192;x+=4)R(x,G-1,2,1,'#5d4029');R(16,G-2,176,1,'#dfe4ec')},
-	live(t,u,ride){if(u===null||u<this.from||u>this.to)engine(u===null?100:u<this.from?this.from+8:this.to-10,G-2,0);R(72,G+17,1+F(t*3)%4,1,'#ffffff');R(100+F(t*2)%9,G+19,5,1,'#cfeaff');man(28,G-6,'#e8b52e',2)}}},
+	live(t,u,ride){balloon(112+Math.sin(t*.35)*5,G-47+Math.sin(t*.6)*1.6);if(u===null||u<this.from||u>this.to)engine(u===null?100:u<this.from?this.from+8:this.to-10,G-2,0);R(72,G+17,1+F(t*3)%4,1,'#ffffff');R(100+F(t*2)%9,G+19,5,1,'#cfeaff');man(28,G-6,'#e8b52e',2)}}},
 /* May */
 {own:{p:P.may,land:run([[3,0],[1,1],[1,3],[2,5],[11,6],[1,5],[1,3],[1,1],[3,0]]),sea:1,look:G+16,at:[90,G+10],walk:run([[24,0]]),ride:'boat',from:52,to:160,under(){water(20,G+4,150,WH,'#2b86d8')},still(v){
 	oak(10,G,'#7cbf3e','#b2e06a','#4c8c2a',10,1);oak(182,G,'#7cbf3e','#b2e06a','#4c8c2a',12,3);R(20,G,34,2,'#c08a54');R(20,G+2,34,1,'#7d5231');[28,40,51].forEach(x=>R(x,G+3,2,8*v.land[F(x/8)]-3,'#7d5231'));man(44,G,'#e8573f',0,{sit:1});line(49,G-9,62,G-17,'#4a3425');line(62,G-17,62,G+18,'#eaf6ff');R(61,G+18,3,3,'#d8402f');

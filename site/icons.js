@@ -34,14 +34,30 @@ board:'.kkkkkkkkkk./.kttttttttk./.ktwwtyytTk./.ktwwtyytTk./.kttttttttk./.ktcctww
 bag:'............/............/.kkkkkkkkkk./kwwwkbbbbbbk/kwllkbbbbbBk/kwllkybbbbBk/kwllkybbbbBk/kwllkbbbbbBk/kwwwkbbbbBBk/.kkkkkkkkkk./............/............',
 zip:'k.........../kkkk......../..kkkkk...../.....kkkkk../....kkk.kkkk/....k.k...kk/....kkk...../....ksk...../...kpppk..../...kpppk..../....P.P...../....k.k.....',
 chair:'..kkk......./..ktk......./..ktk......./..ktk......./..ktk......./..ktkkkkkk../..kttttttk../..kTTTTTTk../..ktkkkktk../..ktk..ktk../..kTk..kTk../..kkk..kkk..',
-/* small ones, 8 by 8: what kind of thing it is */
-own:'nnnnnnnn/nNnnNnnN/tNtntNtt/tttttttt/tTtttTtt/tttTtttt/tTtttttT/tttttTtt',
-unknown:'kkkkkkkk/kssrrssk/ksrssrsk/kssssrsk/ksssrssk/kssssssk/ksssrssk/kkkkkkkk',
-fight:'.....kkk/....kclk/...kclk./k.kclk../kkclk.../.ktk..../ktkkk.../kk......',
-all:'kkkkkkkk/kbbyykkk/kbbyyrrk/kooyyrrk/koonnrrk/kkonnppk/kkknnppk/kkkkkkkk',
-/* chapters: a lighthouse that is lit or dark */
-lit:'..kkkk../..kyyk../.kkkkkk./..kwwk../..krrk../..kwwk../.krrrrk./.kkkkkk.',
-dark:'..kkkk../..kGGk../.kkkkkk./..kGGk../..kggk../..kGGk../.kggggk./.kkkkkk.'
+/* 2027 votes */
+grass:'............/.kkkkkkkkkk./.knnnnnnnnk./.knNnnnNnnk./.kNtNnNtNNk./.kttNtNttTk./.kttttttttk./.ktTtttttTk./.kttttTtttk./.kttTtttttk./.ktttttTttk./.kkkkkkkkkk.',
+bulb:'....kkkk..../...kyyyyk.../..kywyyyyk../..kwyyyyyk../..kyyyyyyk../..kyyooyyk../...kyooyk.../...kyooyk.../....kkkk..../....kllk..../....kggk..../.....kk.....',
+flower:'....kkk...../..kkrrrkk.../.krrkrkrrk../.krrryrrrk../.krrkrkrrk../..kkrrrkk.../....knk...../.kk.knk.kk../.knkknkknk../..knnnnnk.../...kknkk..../....kkk.....',
+cone:'....kkkk..../...kmmmmk.../..kmwmmmmk../..kmmmmmMk../..kwwwwwwk../.kwwwwwwwwk./.kkkkkkkkkk./..ksSssSsk../...kssSsk.../...ksSssk.../....kssk..../.....kk.....',
+sign:'............/.kkkkkkkkk../.kssssssssk./.ksttttttssk/.ksssssssssk/.ksttttsssSk/.kSSSSSSSSk./.kkkkkkkkk../....kttk..../....kttk..../....kttk..../....kkkk....',
+ship:'.....kk...../.....kwk..../...k.kwwk.../..kk.kwwwk../.kwk.kwwwwk./kwwk.kwwwwwk/kkkk.kkkkkkk/.....kk...../kkkkkkkkkkkk/kttttttttttk/.kTTTTTTTTk./..kkkkkkkk..',
+dome:'....kkkk..../..kkcccckk../.kccwccccck./.kcwcckkcck./kcccckrrkcck/kccckrrrrkck/kccckssskcck/kccckstskcck/kccckstskcck/kkkkkkkkkkkk/kSSSSSSSSSSk/kkkkkkkkkkkk',
+shovel:'.........kk./........kttk/.......ktTk./......ktTk../.....ktTk.../..kkktTk..../.kllkTk...../.klllkk...../kllllgk...../kllggk....../kkggk......./.kkk........',
+tent:'.....kk...../....kook..../....kook..../...kooook.../...kookok.../..kookkook../..kookkook../.kookkkkook./.kookkkkook./kookkkkkkook/kookkkkkkook/kkkkkkkkkkkk',
+cloud:'.....kk...../....krrk..../...krrrrk.../..krrrrrrk../...kssssk.../...kstTsk.../...kstTsk.../.kkkkkkkkkk./kwwwwwwwwwwk/kwwlwwwwlwwk/.kllwwwwllk./..kkkkkkkk..',
+ring:'...kkkkkk.../..kyyyyyyk../.kyykkkkyyk./kyyk....kyyk/kyk......kyk/kyk......kok/kyk......kok/kok......kok/kook....kook/.kookkkkook./..kooooook../...kkkkkk...',
+hut:'.....kk...../....krrk..../...krwwrk.../..krwwwwrk../.krwwwwwwrk./.kkkkkkkkkk./..kwbkkbwk../..kwbkkbwk../..kwbkykwk../..kwbkkbwk../.kkkkkkkkkk./kssssssssssk',
+fair:'.....kkk..../.....krrk.../.....kkk..../....krwk..../...krrwwk.../..krrwwrrk../.krrwwrrwwk./krrwwrrwwrrk/kkkkkkkkkkkk/.kwwrkkrwwk./.kwwrkkrwwk./.kkkkkkkkkk.',
+museum:'.....kk...../...kkllkk.../.kkllyyllkk./kllllllllllk/kkkkkkkkkkkk/.kwlkkwlkwk./.kwlkkwlkwk./.kwlkkwlkwk./.kwlkkwlkwk./kkkkkkkkkkkk/kllllllllllk/kkkkkkkkkkkk',
+books:'kkkkkkkkkkkk/kttttttttttk/krbkynkrpkbk/krbkynkrpkbk/krbkynkrpkbk/kttttttttttk/kybkrkpnkyrk/kybkrkpnkyrk/kybkrkpnkyrk/kttttttttttk/kTTTTTTTTTTk/kkkkkkkkkkkk',
+ghost:'....kkkk..../..kkwwwwkk../..kwwwwwwk../.kwwkwwkwwk./.kwwkwwkwwk./.kwwwwwwwwk./.kwwwkkwwwk./.kwwwkkwwlk./.kwwwwwwwlk./.kwwkwwkwlk./.kwk.kk.kwk./..k......k..',
+glass:'...kkkk...../..kccwck..../.kcccwwck.../.kccccwck.../.kcccccck.../.kcccccck.../..kcccck..../...kkkktk.../......kttk../.......kttk./........kTTk/.........kk.',
+village:'.....kk...../....kwwk..../...kwwwwk.../..kwwRRwwk../.kwwRRRRwwk./kwwRRRRRRwwk/.kkkkkkkkkk./..kttytTtk../..kttytTtk../..kttttTtk../kwwwwwwwwwwk/kkkkkkkkkkkk',
+mask:'.kkkkkkkkkk./kyyyyyyyyyyk/kyykkyykkyyk/kykkkyykkkyk/kyyyyyyyyyyk/kyyyyyyyyyyk/kykyyyyyykyk/kykkkkkkkkyk/.kykwwwwkyk./.kyykkkkyyk./..kkyyyykk../....kkkk....',
+calendar:'kkkkkkkkkkkk/krrrrrrrrrrk/krnnrwwrnnrk/krnnrwwrnnrk/krrrrrrrrrrk/krwwryyrwwrk/krwwryyrwwrk/krrrrrrrrrrk/krnnrwwrnnrk/krnnrwwrnnrk/krrrrrrrrrrk/kkkkkkkkkkkk',
+tree:'.....yy...../....kyyk..../....knnk..../...knrnnk.../..knnnnnnk../...knnynk.../..knnnnnnk../.krnnnynnnk./knnnynnnrnnk/kkkkkkkkkkkk/....kttk..../....kkkk....',
+snowball:'....kkkk..../..kkwwwwkk../.kwwwwwwwwk./.kwwwwwwwwk./kwwwwwwwwwlk/kwwwwwwwwwlk/kwwwwwwwwllk/kwwwwwwwlllk/.kwwwwllllk./.klwllllllk./..kkllllkk../....kkkk....',
+label:'............/..kkkkkkkk../.kttttttttk./.ktttttttTk./.kTTTTTTTTk./.kkwwwwwwkk./.ktwkkkkwTk./.ktwwwwwwTk./.ktwkkkwwTk./.kTwwwwwwTk./..kkkkkkkk../............'
 };
 /* puts a picture on a canvas in its own size; css makes it bigger */
 const icon=(cv,name)=>{const m=ICONS[name].split('/');cv.width=m[0].length;cv.height=m.length;const g=cv.getContext('2d');m.forEach((r,y)=>[...r].forEach((k,x)=>{if(INK[k]){g.fillStyle=INK[k];g.fillRect(x,y,1,1)}}))};
