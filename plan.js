@@ -23,7 +23,6 @@ const YEAR=[
   {icon:'grass',name:'No',text:"The Hollow disappears from this page. Our normal world gets that time, and March goes to the best idea from /suggest."}],
  more:[
   {name:'Time capsule',when:'January 31',text:"Put in one item and a letter to yourself. We bury it together, and nobody opens it before December."},
-  {name:'Graves',asked:1,text:"When you die, your stuff waits for you in a grave."},
   {name:'Fewer false alarms',text:"A new version of our anti-cheat that stays calm when your internet doesn't."}]},
 
 {id:'feb',name:'February',title:'Which three small things?',won:'',
