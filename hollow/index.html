@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hollow</title>
+<meta name="description" content="Our Overworld, after it died. 10 biomes, 24 new mobs, 16 bosses, 18 structures full of loot, and mobs that can hear your mic. Should we make it?">
+<meta name="theme-color" content="#ff6a3d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Void SMP">
+<meta property="og:title" content="The Hollow">
+<meta property="og:description" content="Our Overworld, after it died. 10 biomes, 24 new mobs, 16 bosses, 18 structures full of loot, and mobs that can hear your mic. Should we make it?">
+<meta property="og:url" content="https://tanqwolfer.github.io/void-smp-roadmap/hollow/">
+<meta property="og:image" content="https://tanqwolfer.github.io/void-smp-roadmap/hollow/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%232b1d22' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23f6e9df' d='M1 1h6v6H1z'/%3E%3Cpath fill='%232b1d22' d='M3 3h2v2H3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--umber:#2b1d22;--deep:#1c1216;--tile:#4a343a;--ash:#dcc0b0;--bone:#f6e9df;--dim:#cdb4a8;--ember:#ff6a3d;--rust:#8f260a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:54px}html:not(.still){scroll-behavior:smooth}[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;cursor:pointer}
+body{margin:0;background:var(--umber);color:var(--bone);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0;text-wrap:balance}h1,h2{font-family:"Pixelify Sans","Trebuchet MS",sans-serif;font-variant-ligatures:none}
+h1{font-size:52px}h2{font-size:clamp(32px,4.6vw,46px);max-width:20ch}h3{font-size:24px}
+p{margin:0;max-width:66ch;text-wrap:pretty}ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px,calc(50vw - 620px))}
+.ash{background:var(--ash);color:var(--umber)}.deep{background:var(--deep)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:14px 56px;align-items:end;margin-bottom:clamp(24px,4vw,44px)}
+canvas{image-rendering:pixelated;display:block}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}.ash :focus-visible{outline-color:var(--rust)}
+
+#scene{--v:.5;--x:calc(22px + (100% - 44px)*var(--v));position:relative;height:clamp(300px,56vh,620px);overflow:hidden;touch-action:pan-y;cursor:ew-resize;background:var(--deep)}
+#scene canvas{position:absolute}
+#dead{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+#cut{position:absolute;inset-block:0;left:var(--x);width:4px;margin-left:-2px;background:var(--bone);pointer-events:none}
+.tag{position:absolute;top:14px;left:14px;background:var(--umber);color:var(--bone);padding:4px 12px;font-weight:700;font-size:15px}
+#dead .tag{left:auto;right:14px;background:var(--ash);color:var(--umber)}
+#wipe{position:absolute;inset-inline:0;bottom:16px;width:100%;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:ew-resize}
+#wipe::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;border:9px solid var(--bone);background:var(--umber);border-radius:0;box-shadow:0 0 0 4px var(--umber)}
+#wipe::-moz-range-thumb{width:44px;height:44px;border:9px solid var(--bone);background:var(--umber);border-radius:0;box-shadow:0 0 0 4px var(--umber);box-sizing:border-box}
+#wipe:focus-visible{outline:none}#wipe:focus-visible::-webkit-slider-thumb{background:var(--ember)}#wipe:focus-visible::-moz-range-thumb{background:var(--ember)}
+
+.top{display:grid;grid-template-columns:1.15fr 1fr;gap:28px 56px;align-items:center;padding-block:clamp(26px,3.4vw,48px)}
+.top>div{display:grid;gap:12px}
+.lead{font-size:20px;line-height:1.45}.note{color:var(--dim)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.nums b{display:block;font:700 46px/1 "Atkinson Hyperlegible",Verdana,sans-serif;color:var(--ember)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep)}
+.links{display:flex;align-items:center;gap:clamp(14px,1.2vw,24px);font-size:16px;overflow-x:auto;scrollbar-width:none;padding-inline:max(5vw,16px,calc(50vw - 620px))}
+.links::-webkit-scrollbar,#filter::-webkit-scrollbar{display:none}
+.links a{flex:none;color:var(--bone);text-decoration:none;font-weight:700;padding-block:13px;border-bottom:3px solid transparent}
+.links a:hover,.links a[aria-current]{border-color:var(--ember)}.links a[aria-current]{color:var(--ember)}
+.links .sun{display:grid;place-items:center;width:40px;height:54px;padding:0;margin-inline:-9px;border:0}
+.sun::before{content:"";width:22px;height:22px;border:6px solid var(--bone)}.sun:hover::before{border-color:var(--ember)}
+#motion{flex:none;margin-left:auto;display:grid;place-items:center;width:40px;height:54px;padding:0;border:0}
+#motion::before{content:"";box-sizing:border-box;width:17px;height:18px;border:solid var(--dim);border-width:0 5px}#motion:hover::before{border-color:var(--bone)}
+.still #motion::before{width:0;height:0;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--dim)}
+#read{position:absolute;inset:0 0 auto;height:3px;background:var(--ember);transform:scaleX(0);transform-origin:0 50%}
+#toast{position:fixed;z-index:9;left:50%;bottom:20px;width:max-content;max-width:calc(100vw - 32px);background:var(--bone);color:var(--umber);font-weight:700;padding:10px 18px;transform:translate(-50%,200%);visibility:hidden;transition:transform .25s,visibility .25s}
+#toast.up{transform:translate(-50%,0);visibility:visible}
+#award{position:fixed;z-index:9;top:72px;right:18px;width:min(330px,calc(100vw - 32px));transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .35s steps(9),visibility .35s}
+#award.up{transform:none;visibility:visible}
+#award a{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;padding:12px;background:var(--deep);box-shadow:0 0 0 4px var(--ember);color:var(--bone);text-decoration:none}
+#award canvas{width:48px;height:48px;background:var(--tile)}#award small{display:block;color:#ffe29a;font-size:15px;font-weight:700}#award b{font-size:19px;line-height:1.2}
+
+#biomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px}
+#biomes li{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:start}
+.twin{position:relative;height:92px}
+.twin canvas{position:absolute;width:56px;height:56px}
+.twin canvas+canvas{left:36px;top:36px;box-shadow:0 0 0 4px var(--ash)}
+#biomes small,#mobs small{display:block;font-size:15px}
+#biomes small{color:var(--rust);font-weight:700;margin:3px 0 5px}
+#biomes i{font-style:normal;display:block;margin-top:5px;font-weight:700}
+.go{display:inline-block;margin-top:6px;color:var(--rust);font-weight:700;text-underline-offset:3px}
+
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:32px 56px;align-items:center}
+#field{position:relative;aspect-ratio:16/10;overflow:hidden;background:#5f8592}
+#ice{position:absolute;inset:0;width:100%;height:100%}
+#field .ear{position:absolute;width:7%;aspect-ratio:1;transform:translate(-50%,-50%);left:50%;top:50%;transition:left .6s,top .6s;box-shadow:0 0 0 3px #35525d}
+#field .up{box-shadow:0 0 0 4px var(--ember)}#field .you{z-index:2;box-shadow:0 0 0 4px var(--bone)}
+#ring{position:absolute;left:50%;top:50%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:#ff6a3d40;border:3px solid var(--ember);transition:width .4s}
+#ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--ember);opacity:0}
+.on #ring::after{animation:wave 2s linear infinite}.on .up{animation:stomp .5s steps(2) infinite}
+@keyframes wave{from{transform:scale(.08);opacity:1}to{transform:scale(1);opacity:0}}
+@keyframes stomp{50%{transform:translate(-50%,-58%)}}
+fieldset{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+fieldset label{position:relative;display:grid;place-items:center;height:48px;background:var(--tile);font-weight:700;cursor:pointer}
+fieldset input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+fieldset label:has(:checked){background:var(--ember);color:var(--umber)}
+fieldset label:has(:focus-visible){outline:3px solid var(--bone);outline-offset:2px}
+#heard{font-size:21px;line-height:1.35;font-weight:700;min-height:2.7em;margin-bottom:14px}
+.facts{display:grid;gap:14px}.facts b{color:var(--ember)}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.two>div{display:grid;gap:14px;align-content:start}.two h2{max-width:15ch}
+.stage{position:relative;width:100%;aspect-ratio:34/15;margin-bottom:10px;background:var(--umber)}
+#decay{display:grid;grid-template-columns:1fr 1fr;gap:4px}#decay canvas{width:100%;height:100%}
+#decay span{position:absolute;left:8px;bottom:8px;padding:2px 9px;background:var(--umber);font-size:14px;font-weight:700}#decay span+span{left:calc(50% + 10px)}
+
+#mobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 28px}
+#mobs li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start}
+.face{width:64px;height:64px;background:var(--tile)}
+#mobs h3{font-size:21px}#mobs small{color:var(--dim);margin-bottom:4px}#mobs small.ok{color:#8fe0c7}
+#mobs p{font-size:16px;line-height:1.45}
+.trophy{display:grid;gap:12px;margin-bottom:30px}
+#wall{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px}
+#wall canvas{width:100%;aspect-ratio:1;background:var(--deep)}#wall .hung{animation:spawn .4s steps(6)}
+.tell{display:flex;flex-wrap:wrap;gap:4px 20px}#again{color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+#filter{display:flex;flex-wrap:wrap;gap:6px;scrollbar-width:none}
+#filter button{flex:none;display:flex;align-items:center;gap:8px;height:42px;padding-inline:12px;background:var(--tile);font-size:15px;font-weight:700}
+#filter span{font-weight:400;color:var(--dim)}#filter canvas{width:20px;height:20px}
+#filter [aria-pressed=true]{background:var(--ember);color:var(--umber)}#filter [aria-pressed=true] span{color:inherit}
+#here{min-height:27px;margin:10px 0 20px}#here a{color:var(--ember);font-weight:700;text-underline-offset:3px}
+.hit{position:relative;width:64px;height:64px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.hit:hover .face{filter:brightness(1.2)}.got .face{box-shadow:0 0 0 3px var(--ember)}
+.hit::after{content:"";position:absolute;inset:0;background:#ff1e0a;opacity:0;mix-blend-mode:multiply;pointer-events:none}
+.hit.low::before{content:"";position:absolute;left:0;bottom:-11px;width:calc(var(--hp)*1%);height:5px;background:var(--ember)}
+.hurt{animation:knock .32s steps(6)}.hurt::after{animation:flash .32s steps(4)}.pet{animation:hop .4s steps(6)}
+#mobs .in .face{animation:spawn .4s steps(6)}
+.bit{position:absolute;width:8px;height:8px;background:var(--c);animation:fly .75s steps(12) forwards;pointer-events:none;z-index:2}
+.heart{width:16px;height:14px;clip-path:polygon(12.5% 0%,37.5% 0%,37.5% 14.3%,62.5% 14.3%,62.5% 0%,87.5% 0%,87.5% 14.3%,100% 14.3%,100% 57.1%,87.5% 57.1%,87.5% 71.4%,75% 71.4%,75% 85.7%,62.5% 85.7%,62.5% 100%,37.5% 100%,37.5% 85.7%,25% 85.7%,25% 71.4%,12.5% 71.4%,12.5% 57.1%,0% 57.1%,0% 14.3%,12.5% 14.3%)}
+@keyframes knock{25%{transform:translate(8px,-7px) rotate(7deg)}70%{transform:translate(3px,0)}}
+@keyframes flash{0%,70%{opacity:.8}}
+@keyframes hop{40%{transform:translateY(-10px)}}
+@keyframes fly{to{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes spawn{from{transform:translateY(50%) scale(.6,.2);opacity:0}}
+
+#acts>li{display:grid;grid-template-columns:260px 1fr;gap:14px 48px;padding-block:28px;border-top:3px solid var(--umber)}
+#acts h3{font-size:30px}
+#acts .boss{display:grid;grid-template-columns:88px 1fr;gap:20px;align-items:start}
+#acts .boss+.boss{margin-top:24px}
+#acts .pit{width:88px;height:88px;background:var(--umber)}
+#acts.on .face{animation:var(--do) 6s calc(var(--n)*-1.3s) infinite}#acts.on .tide .face{animation:none}
+.tide::after{content:"";position:absolute;inset:0;background:#3f8fd0a6;border-top:6px solid #bfe4fb;transform:translateY(101%)}.on .tide::after{animation:tide 6s infinite}
+@keyframes lurk{0%,50%,88%,100%{transform:none}62%,76%{transform:translateY(60%)}}
+@keyframes tide{0%,35%,96%,100%{transform:translateY(101%)}58%,78%{transform:translateY(22%)}}
+@keyframes flutter{0%,30%,60%,100%{transform:none}8%,38%,68%{transform:translate(6%,-8%)}16%,46%,76%{transform:translate(-6%,-3%)}24%,54%,84%{transform:translate(4%,6%)}}
+@keyframes sing{0%,56%,88%,100%{transform:none}62%,74%{transform:scale(1.2)}68%,80%{transform:scale(.96)}}
+@keyframes split{0%,56%,92%,100%{transform:none;filter:none}66%,84%{transform:translateX(20%);filter:drop-shadow(-36px 0 0 #93b8c4b0)}}
+@keyframes dark{0%,48%,96%,100%{filter:none}54%{filter:brightness(.6)}60%{filter:brightness(.35)}66%,84%{filter:brightness(.1)}90%{filter:brightness(1.4)}}
+#acts b.n{font-size:22px;line-height:1.15;display:block;margin-bottom:4px}
+#acts em{font-style:normal;font-weight:700;color:var(--rust);display:block;margin-top:6px}
+.end{background:var(--umber);color:var(--bone);padding:22px 24px;font-size:20px;max-width:none}
+
+.hard{display:grid;grid-template-columns:260px 1fr;gap:14px 48px;padding-block:28px;border-top:3px solid var(--umber)}
+.hard h3{font-size:30px}.hard ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px}.hard b{color:var(--rust)}
+
+#minis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:38px 28px}
+#minis li{display:grid;gap:14px;align-content:start}
+.pit{position:relative;overflow:hidden;background:var(--tile)}.pit .face{width:100%;height:100%;background:none}
+#minis .pit{width:112px;height:112px}
+#minis.on .face{animation:var(--do) 5.5s calc(var(--n)*-1.2s) infinite}
+#minis li:nth-child(5) .face{transform-origin:50% 100%}#minis li:nth-child(7) .face{transform-origin:50% -30%}#minis li:nth-child(8) .face{transform-origin:50% 0}
+@keyframes burn{0%,58%,100%{filter:none}61%,68%{filter:brightness(.3) saturate(.3)}70%{filter:brightness(1.9)}74%{filter:brightness(.9)}78%{filter:brightness(1.6)}82%{filter:brightness(1)}86%{filter:brightness(1.4)}}
+@keyframes guard{0%,68%,80%,92%,100%{transform:none}73%,85%{transform:translateX(-11%)}76%,88%{transform:translateX(7%)}}
+@keyframes dig{0%,48%,94%,100%{transform:none}57%,70%{transform:translateY(101%)}73%{transform:translateY(84%)}76%{transform:translateY(96%)}80%{transform:translateY(78%)}88%{transform:translateY(-7%)}}
+@keyframes deck{0%,100%{transform:rotate(-7deg) scale(1.14)}50%{transform:rotate(7deg) scale(1.14)}}
+@keyframes chomp{0%,64%,86%,100%{transform:none}68%,76%{transform:scaleY(1.2)}72%,81%{transform:scaleY(.8)}}
+@keyframes slam{0%,58%,84%,100%{transform:none}69%{transform:translateY(-24%)}73%{transform:translateY(4%)}76%{transform:translate(6%,0)}79%{transform:translate(-6%,2%)}82%{transform:translate(3%,0)}}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes ring{0%,58%,90%,100%{transform:none}63%{transform:rotate(15deg)}69%{transform:rotate(-12deg)}75%{transform:rotate(9deg)}80%{transform:rotate(-6deg)}85%{transform:rotate(3deg)}}
+@keyframes mirage{0%,56%,90%,100%{transform:none;opacity:1}60%{transform:translateX(9%) skewX(8deg);opacity:.5}64%{transform:translateX(-12%) skewX(-10deg);opacity:.3}68%{transform:translateX(-14%);opacity:0}80%{transform:translateX(14%);opacity:0}85%{transform:translateX(5%) skewX(5deg);opacity:.5}}
+@keyframes stitch{0%,60%{transform:none}63%,69%{transform:rotate(90deg)}71%,77%{transform:rotate(180deg)}79%,85%{transform:rotate(270deg)}88%{transform:rotate(360deg)}88.1%,100%{transform:none}}
+#minis h3{font-size:22px}#minis small{display:block;font-size:15px;color:var(--dim);margin:3px 0 5px}#minis p{font-size:16px;line-height:1.45}
+
+#gear{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 4px}
+#gear canvas{width:100%;aspect-ratio:36/44}
+.play{display:block;width:100%}
+
+.panel{display:grid;grid-template-columns:auto 1fr;gap:18px 24px;align-items:center;padding:clamp(16px,2vw,24px);background:#ecd9cc;box-shadow:inset 4px 4px #fff7f0,inset -4px -4px #a58678}
+#open{display:grid;justify-items:center;gap:10px;touch-action:manipulation}
+#open canvas{width:154px;height:140px}
+#open span{background:var(--umber);color:var(--bone);font-weight:700;padding:10px 16px}#open:hover span{background:var(--rust)}#open:active canvas{transform:translateY(3px)}
+#haul{min-height:6.2em;margin:6px 0 0;line-height:1.5}#haul b{color:var(--rust);display:block}
+#slots{grid-column:1/-1;width:100%;aspect-ratio:3}#tally{grid-column:1/-1;font-weight:700}
+.ash .facts{gap:18px}.ash .facts b{color:var(--rust)}
+#structures .hard{margin-top:clamp(28px,4vw,48px);padding-bottom:0}#structures .hard ul{gap:30px 44px}
+#structures li h3{font-size:22px}#structures li small{font-size:15px;font-weight:700;color:var(--rust);margin-left:10px;white-space:nowrap}
+.find{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:center;margin-top:9px;line-height:1.4}.find b{display:block}
+.slot{width:60px;height:60px;padding:6px;background:#c9ad9f;box-shadow:inset 3px 3px #8f7266,inset -3px -3px #fff7f0}.slot canvas{width:48px;height:48px}
+.got .slot{background:var(--ember)}.got .find b::after{content:"Found";margin-left:10px;padding:1px 8px;background:var(--rust);color:var(--bone);font-size:14px}
+#structures.on li:hover .slot canvas{animation:hop .4s steps(6)}
+
+.score{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:26px}
+#reset{color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+#deeds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 26px}
+#deeds h3{margin-bottom:18px}
+#deeds li{position:relative;display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:start;padding-bottom:24px}
+#deeds li:not(:last-child)::after{content:"";position:absolute;left:28px;top:60px;bottom:0;width:4px;background:var(--tile)}
+#deeds b{display:block;line-height:1.2;margin-bottom:4px;text-wrap:balance}#deeds p{font-size:15px;line-height:1.4;color:var(--dim)}
+#deeds a,#deeds em{display:inline-block;margin-top:5px;font-size:15px;font-weight:700;font-style:normal;color:var(--ember);text-underline-offset:3px}
+#deeds li:not(.won) em,#deeds .won a{display:none}
+.frame{position:relative;isolation:isolate;display:block;width:60px;height:60px;padding:6px;background:var(--tile)}.frame canvas{width:48px;height:48px;background:var(--deep)}
+#deeds li:last-child .frame{background:var(--rust)}
+#deeds li:last-child .frame::before,#deeds li:last-child .frame::after{content:"";position:absolute;z-index:-1;inset:-6px 18px;background:inherit}#deeds li:last-child .frame::after{inset:18px -6px}
+#deeds .won .frame,#secrets .won .frame{background:var(--ember)}
+#secrets{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:20px;padding-top:28px;border-top:3px solid var(--tile)}#secrets ol{flex:0 1 410px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1vw,10px)}#secrets p{flex:1 1 320px}
+#secrets .frame{width:100%;height:auto;aspect-ratio:1;padding:10%}#secrets canvas{width:100%;height:100%}
+
+#plaza{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#plaza li{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+#plaza canvas{width:100%;aspect-ratio:36/60}#plaza h3{font-size:20px;margin:14px 10px 4px 0}#plaza p{color:var(--dim);margin-bottom:28px}
+#plaza p{display:grid;align-items:start}#plaza p>*{grid-area:1/1}#plaza li:not(.open) p b,#plaza .open p span{visibility:hidden}#plaza p b{color:var(--ember)}
+.ask{margin-top:clamp(28px,4vw,44px);font-size:20px;font-weight:700}#statues{padding-bottom:clamp(96px,11vw,160px)}
+.tap{display:inline-block;background:var(--umber);padding:1px 9px;line-height:1.5}
+#gear div{display:grid;gap:7px;align-content:start;padding:16px 14px 0 0}
+#gear h3{font-size:21px}#gear p{font-size:16px;line-height:1.45}#gear b{color:var(--ember)}
+
+#revive{position:relative;height:clamp(190px,27vw,330px);overflow:hidden;margin-bottom:18px;background:var(--deep)}#revive canvas{position:absolute;top:0}
+#light li{display:grid;grid-template-columns:130px 1fr;gap:4px 24px;align-items:center;padding-block:14px}
+#light .bar{background:var(--tile);height:40px}
+#light .bar span{display:flex;align-items:center;height:100%;width:calc(var(--w)*var(--f,1));min-width:max-content;padding-inline:12px;background:var(--ash);color:var(--umber);font-weight:700;white-space:nowrap}
+#light li:last-child .bar span{background:var(--ember)}
+#light p{grid-column:2}
+
+.loot{columns:3;column-gap:48px}
+.loot section{break-inside:avoid;margin-bottom:34px}
+@media(min-width:1001px){.loot section:nth-child(2),.loot section:nth-child(4){break-after:column}}
+.loot h3{margin-bottom:10px}.loot li{padding-block:5px}.loot b{color:var(--rust)}
+.oils li{position:relative;padding-left:28px}
+.oils li::before{content:"";position:absolute;left:0;top:9px;width:16px;height:19px;border:4px solid var(--umber);border-width:5px 4px 3px;background:var(--c);animation:lick 1.1s steps(2) infinite}.oils li:nth-child(even)::before{animation-delay:-.4s}
+@keyframes lick{50%{filter:brightness(1.25)}80%{filter:brightness(.8)}}
+
+.keep{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.keep h3{font-size:22px;margin-bottom:8px}.keep p{font-size:16px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 56px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;padding-bottom:28px;margin-bottom:28px;border-bottom:3px solid var(--umber)}
+.rules h3{font-size:30px;margin-bottom:8px;color:var(--rust)}
+.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 28px;margin-top:clamp(32px,4vw,52px)}
+#vote{position:relative;background:var(--ember);color:var(--umber)}
+#fire{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(40px,6vw,84px)}
+#vote button{justify-self:start;background:var(--umber);color:var(--bone);font-weight:700;padding:13px 20px}#vote button:hover{background:var(--deep)}#vote :focus-visible{outline-color:var(--umber)}
+#vote div{display:grid;gap:14px}#vote p{font-size:20px}
+footer{background:var(--deep);color:var(--dim);font-size:15px;padding-block:22px}
+
+@media(max-width:1100px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}#gear{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){#plaza{grid-template-columns:repeat(3,minmax(0,1fr))}#deeds{grid-template-columns:minmax(0,1fr);gap:24px}#deeds ol{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:max(5vw,16px);margin-inline:calc(-1*max(5vw,16px));padding:8px max(5vw,16px)}#deeds ol::-webkit-scrollbar{display:none}#deeds h3{margin-bottom:8px}#deeds li{flex:0 0 212px;display:block;padding:0 22px 0 0;scroll-snap-align:start}#deeds li:not(:last-child)::after{left:60px;right:0;top:28px;bottom:auto;width:auto;height:4px}#deeds .frame{margin-bottom:10px}#minis{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px}#minis li{grid-template-columns:88px 1fr;gap:16px}#minis .pit{width:88px;height:88px}.hard{grid-template-columns:1fr}#mobs{grid-template-columns:repeat(2,minmax(0,1fr))}.loot{columns:2}.keep{grid-template-columns:repeat(2,minmax(0,1fr))}#acts>li{grid-template-columns:1fr}}
+@media(max-width:820px){.rules{grid-template-columns:1fr}.nums{grid-template-columns:repeat(4,minmax(0,1fr))}#wall{grid-template-columns:repeat(12,minmax(0,1fr))}.split,.top,.head{grid-template-columns:1fr}#biomes{grid-template-columns:1fr}}
+@media(max-width:600px){.two,#mobs,#minis,#gear,.hard ul,.keep{grid-template-columns:1fr}#gear li{display:grid;grid-template-columns:116px 1fr;gap:16px;align-items:start}#gear div{padding:0}.loot{columns:1}.nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;font-size:clamp(14px,4.4vw,16px)}.nums b{font-size:36px}#open canvas{width:110px;height:100px}#open span{padding:9px 12px;font-size:16px}.panel{grid-template-columns:minmax(0,1fr);gap:14px}#open{grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:18px}#haul{font-size:16px;min-height:7.5em}#structures .hard ul{grid-auto-flow:column;grid-template:repeat(2,auto)/none;grid-auto-columns:min(288px,80vw);gap:26px 24px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:max(5vw,16px);margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px)}#structures .hard ul::-webkit-scrollbar{display:none}#structures .hard li{scroll-snap-align:start}#plaza h3{font-size:18px}#plaza p{font-size:16px}#award{top:66px;right:16px;transform:translateY(-160px)}#light li{grid-template-columns:1fr}#light p{grid-column:1}#acts .boss{grid-template-columns:64px 1fr;gap:14px}#acts .pit{width:64px;height:64px}#filter{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}}
+.still *,.still ::before,.still ::after{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<header id="top">
+  <div id="scene">
+    <canvas id="alive" role="img" aria-label="Our Overworld by day: a cottage, trees, a red and white lighthouse and the sea, all made of blocks"></canvas>
+    <canvas id="day" aria-hidden="true"></canvas>
+    <span class="tag">Our Overworld</span>
+    <div id="dead">
+      <canvas id="ruin" role="img" aria-label="The same coast in The Hollow: the cottage in ruins, bare trees, a hollow sun, floating mountains and a dry seabed with a whale skeleton"></canvas>
+      <canvas id="fall" aria-hidden="true"></canvas>
+      <span class="tag">The Hollow</span>
+    </div>
+    <i id="cut"></i>
+    <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Slide between our Overworld and The Hollow">
+  </div>
+  <div class="band top">
+    <div>
+      <h1>The Hollow</h1>
+      <p class="lead">Our Overworld, after it died. Same seed, same mountains, same coastline, and what is left of everything we built.</p>
+      <p class="note">This is the plan for a custom dimension on The Void SMP. Nothing is built yet, and your vote decides if it happens.</p>
+    </div>
+    <ul class="nums">
+      <li><b>10</b>biomes</li><li><b>24</b>new mobs</li><li><b>10</b>mini-bosses</li><li><b>6</b>bosses</li>
+      <li><b>6</b>armour sets</li><li><b>6</b>boss weapons</li><li><b>18</b>structures</li><li><b>18</b>hidden items</li>
+      <li><b>36</b>achievements</li><li><b>12</b>lighthouses</li><li><b>5</b>events</li><li><b>5</b>chapters</li>
+    </ul>
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <div class="links"><a class="sun" href="#top" aria-label="Back to the top"></a><a href="#places">Places</a><a href="#voice">Voice</a><a href="#ruins">Ruins</a><a href="#creatures">Mobs</a><a href="#mini-bosses">Mini-bosses</a><a href="#chapters">Bosses</a><a href="#armour">Armour</a><a href="#structures">Structures</a><a href="#lighthouses">Lighthouses</a><a href="#extras">Extras</a><a href="#achievements">Achievements</a><a href="#promises">Rules</a><a href="#statues">Statues</a><a href="#vote">Vote</a><button type="button" id="motion"></button></div>
+  <i id="read"></i>
+</nav>
+
+<main>
+<section class="band ash" id="places">
+  <div class="head"><h2>Every place you know has a dead twin</h2>
+  <p>The land matches ours, so you already know the way. Walk to where our desert is and you will be standing in the Glass Desert. Each place has one rule that can kill you.</p></div>
+  <ul id="biomes"></ul>
+</section>
+
+<section class="band" id="voice">
+  <div class="head"><h2>It can hear your microphone</h2>
+  <p>We already use voice chat, so The Hollow listens to it. Listeners are blind, and they walk towards any sound they hear. Pick how loud you are being.</p></div>
+  <div class="split">
+    <div id="field" aria-hidden="true"><canvas id="ice" width="60" height="38"></canvas><div id="ring"></div></div>
+    <div>
+      <fieldset aria-label="How loud you are"></fieldset>
+      <p id="heard" aria-live="polite"></p>
+      <ul class="facts">
+        <li><b>No mic?</b> Footsteps, mining and fighting make noise too, so nobody gets an easy way through.</li>
+        <li><b>Echoes can use your voice.</b> One might call out with something you said earlier. This stays off unless you turn it on for yourself, and clips are never saved.</li>
+        <li><b>Friends fade out.</b> The deeper someone goes, the worse their voice sounds. When it cuts off, go and find them.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="ruins">
+  <div class="two">
+    <div><div class="stage" id="decay" role="img" aria-label="Our cottage. Next to it, The Hollow copies it block by block, and then the copy falls apart."><canvas></canvas><canvas></canvas><span>Our Overworld</span><span>The Hollow</span></div>
+      <h2>Your own builds are in there, in ruins</h2>
+      <p>The first time someone walks into an area, The Hollow copies what we built there and ages it. Roofs fall in, wood rots and vines come up through the floor.</p>
+      <p>Chests are empty and valuable blocks turn to ash, so nobody can copy items.</p>
+      <p>Want your base to stay secret? Put a veil candle in it, and The Hollow leaves it out.</p></div>
+    <div><canvas class="stage" id="rise" role="img" aria-label="You die, a grave appears where you fell, and your Echo climbs out of the ground next to it."></canvas>
+      <h2>When you die, your Echo gets up</h2>
+      <p>Your items stay in a grave where you fell, and only you can open it. You get everything back, and you never have to fight your Echo for it.</p>
+      <p>Your Echo stands next to it, with your face, your name and your armour. It leaves you alone unless you hit it first. Beat it, and you get extra loot.</p>
+      <p>Graves, mob heads and the diary are all part of this because people asked for them in mod-requests.</p></div>
+  </div>
+</section>
+
+<section class="band" id="creatures">
+  <div class="head"><h2>Twenty-four new mobs, and only a few are friendly</h2>
+  <p>Each one has a trick you can learn. All of them can drop their head, so you can fill a wall with them.</p></div>
+  <div class="trophy">
+    <div id="wall" role="img"></div>
+    <p class="tell"><span id="count"></span><button type="button" id="again">Start over</button></p>
+  </div>
+  <div id="filter" role="group" aria-label="Show mobs from one place"></div>
+  <p id="here"></p>
+  <ul id="mobs"></ul>
+</section>
+
+<section class="band deep" id="mini-bosses">
+  <div class="head"><h2>A mini-boss hides in every biome</h2>
+  <p>They hit just as hard as the big bosses, but the fight has two stages instead of three. Win, and you get a clue that leads to one of the big bosses.</p></div>
+  <ul id="minis"></ul>
+</section>
+
+<section class="band ash" id="chapters">
+  <div class="head"><h2>Each boss opens the next part of the world</h2>
+  <p>The mod would come out in five chapters, one modpack update at a time. Every boss drops a tool you need next, but none of them are marked on a map. You have to hunt them down first.</p></div>
+  <ol id="acts"></ol>
+  <div class="hard">
+    <div><h3>No easy wins</h3><p>Mini-bosses play by these rules too.</p></div>
+    <ul>
+      <li><b>They hide.</b> Nothing is marked on a map, and a boss moves its lair after every win, so each hunt needs a new clue.</li>
+      <li><b>Your Echo switches sides.</b> Die in the fight and you can't run back in. Your Echo gets up and helps the boss, while your items wait safely in a grave outside the lair.</li>
+      <li><b>No cheap tricks.</b> One hit can only take a small part of its health, and it breaks the walls you hide behind.</li>
+      <li><b>The big ones save the worst for last.</b> Their hardest fight only opens when you own the full armour set, and your old trick won't be enough.</li>
+    </ul>
+  </div>
+  <p class="end">When all 12 lighthouses are lit, something answers. We are not telling you what.</p>
+</section>
+
+<section class="band deep" id="armour">
+  <div class="head"><h2>Beat a boss and wear its armour</h2>
+  <p>Every win lets you pick one piece of that boss's armour. Wear all four pieces and you get its power.</p></div>
+  <ul id="gear"></ul>
+  <ul class="keep four">
+    <li><h3>First win</h3><p>The tool you need to get further, plus an armour piece you choose yourself.</p></li>
+    <li><h3>Four wins</h3><p>The full set. You can pick the pieces in any order.</p></li>
+    <li><h3>The hardest fight</h3><p>The boss's weapon. This fight only opens once you own the full set.</p></li>
+    <li><h3>Every win</h3><p>A few diamonds and, if you're lucky, its head for your wall.</p></li>
+    <li><h3>Your own loot</h3><p>Everyone who fought gets their own pick, so nobody has to share. If you lose, you get nothing.</p></li>
+    <li><h3>Netherite protects best</h3><p>Boss armour is as strong as diamond, so you choose between more protection and a power.</p></li>
+    <li><h3>No use on its own boss</h3><p>Drowned armour won't let you breathe in the Drowned King's water.</p></li>
+    <li><h3>Normal PvP</h3><p>The weapons' special moves only work on mobs.</p></li>
+  </ul>
+</section>
+
+<section class="band ash" id="structures">
+  <div class="head"><h2>Eighteen structures, and each one hides a new item</h2>
+  <p>Eight are big dungeons, and ten are small places hidden in the biomes. You can't craft any of these items, so the only way to get one is to go and look. You can take them home and use them in our Overworld too.</p></div>
+  <div class="split">
+    <div class="panel">
+      <button type="button" id="open"><canvas id="trunk" width="44" height="40" aria-hidden="true"></canvas><span>Open a chest</span></button>
+      <div aria-live="polite"><h3 id="spot">What's inside?</h3><p id="haul">Every chest is different, and the new item isn't always in there.</p></div>
+      <canvas id="slots" width="162" height="54" aria-hidden="true"></canvas>
+      <p id="tally"></p>
+    </div>
+    <ul class="facts">
+      <li><b>The loot is yours.</b> Everyone gets their own loot from a chest, so nobody can empty a place before you get there.</li>
+      <li><b>You have to work for it.</b> New items are only in the last room, behind the traps and the mobs, and you won't get one every time.</li>
+      <li><b>Come back next week.</b> Every week the structures fill up again, with new loot and new mobs.</li>
+      <li><b>Chests have ores too.</b> You can find iron, gold, a few diamonds and sometimes a netherite scrap.</li>
+    </ul>
+  </div>
+  <div class="hard"><div><h3>Eight dungeons</h3><p>Big, dangerous and better with friends.</p></div><ul id="dungeons"></ul></div>
+  <div class="hard"><div><h3>Ten small places</h3><p>One in every biome, and you can do them alone.</p></div><ul id="nooks"></ul></div>
+</section>
+
+<section class="band" id="lighthouses">
+  <div class="head"><h2>Light one, and the world around it comes back</h2>
+  <p>In the dark your lantern keeps you alive, and it runs on oil. Lighthouses are the way out of that. There is one at the portal, one in each biome and one at the very end. Bring oil, ores and blocks to make them stronger, together or alone.</p></div>
+  <div id="revive" role="img" aria-label="The ruined coast of The Hollow, with living land growing out from the lighthouse"><canvas></canvas><canvas></canvas></div>
+  <ul id="light"></ul>
+</section>
+
+<section class="band ash" id="extras">
+  <div class="head"><h2>There is more to find, sell and survive</h2></div>
+  <div class="loot">
+    <section><h3>Six lantern oils</h3><ul class="oils">
+      <li style="--c:#8fe8cd"><b>Glowroot</b> gives plain, steady light.</li>
+      <li style="--c:#ff6a3d"><b>Ember</b> burns anything that touches you.</li>
+      <li style="--c:#eaf7f9"><b>Frost</b> slows mobs inside the light.</li>
+      <li style="--c:#ffe29a"><b>Moth</b> makes light that only you can see.</li>
+      <li style="--c:#3f8fd0"><b>Tide</b> keeps burning underwater.</li>
+      <li style="--c:#8b7b78"><b>Echo</b> shows hidden doors and old footprints.</li></ul></section>
+    <section><h3>To keep</h3><ul>
+      <li><b>The diary</b> fills itself in with mobs, maps and lost pages as you explore.</li>
+      <li><b>The recall charm</b> takes you home once, then breaks.</li>
+      <li><b>Trophies</b> from every boss, music discs and lantern skins.</li></ul></section>
+    <section><h3>For your shop</h3><ul>
+      <li><b>Your money</b> stays the same. Shops still use diamonds, netherite and ores.</li>
+      <li><b>Oil</b> always sells, because everyone burns it.</li>
+      <li><b>Boss clues</b> are items, so you can trade them, sell them or keep them secret.</li>
+      <li><b>Bounty boards</b> pay for heads, rescues and deliveries.</li></ul></section>
+    <section><h3>For builders</h3><ul>
+      <li><b>Three wood sets:</b> ashwood, driftwood and strangler wood.</li>
+      <li><b>Five stone sets:</b> ashstone, saltstone, windstone, silent ice and riftstone.</li>
+      <li><b>Mirror glass</b> in all 16 colours, and glowing blocks that replace torches.</li></ul></section>
+    <section><h3>Five events</h3><ul>
+      <li><b>Ash Storm.</b> You can't see past your hand. Find a roof.</li>
+      <li><b>Blackout Night.</b> Every light goes weak and mobs attack the lighthouses.</li>
+      <li><b>Falling Star.</b> A light drops from the sky, and everyone races for it.</li>
+      <li><b>The Lost Ship.</b> It sails over the dry seabed until dawn. Get on board.</li>
+      <li><b>Hollow Invasion.</b> Mobs from every biome storm the portal lighthouse. Keep it lit.</li></ul></section>
+  </div>
+</section>
+
+<section class="band" id="achievements">
+  <div class="head"><h2>Thirty-six achievements, and six are secret</h2>
+  <p>Everyone sees it in chat when you get one, and finishing a whole group gives you a lantern skin that nobody can buy. The last one in each group is the hardest. You can already get seven of them on this page.</p></div>
+  <p class="score"><span id="score"></span><button type="button" id="reset">Start over</button></p>
+  <div id="deeds"></div>
+  <div id="secrets"><ol></ol><p id="hint"></p></div>
+</section>
+
+<section class="band ash" id="promises">
+  <div class="head"><h2>It still has to feel like our server</h2></div>
+  <ul class="rules">
+    <li><h3>Our Overworld stays safe</h3><p>Hollow mobs, gear and events never come into it. You can take home the 18 hidden items, blocks and decorations. Your gear waits for you at the portal.</p></li>
+    <li><h3>You never have to fight for your stuff</h3><p>If you die, your items wait in a grave that only you can open. Fighting your Echo is optional, for extra loot.</p></li>
+  </ul>
+  <ul class="keep">
+    <li><h3>Nothing beats netherite</h3><p>Hollow gear does different things. It does not have bigger numbers.</p></li>
+    <li><h3>You can skip it</h3><p>Nothing you need in the Overworld is locked in there.</p></li>
+    <li><h3>Alone or together</h3><p>Mobs and bosses scale from one player up.</p></li>
+    <li><h3>In your language</h3><p>English, Spanish, Russian, Chinese, Dutch, German, Portuguese, French and Swedish.</p></li>
+    <li><h3>One update</h3><p>It comes with the modpack. Everyone needs the new version to join.</p></li>
+  </ul>
+</section>
+
+<section class="band deep" id="statues">
+  <div class="head"><h2>Maybe: statues for the first winners</h2>
+  <p>This one is only an idea, so tell us if you like it. Six statues would stand at spawn, one for each big boss, and they all start out covered.</p></div>
+  <ul id="plaza"></ul>
+  <ul class="keep three">
+    <li><h3>Names that stay</h3><p>The first group to beat a boss uncovers its statue, and their names stay on it forever.</p></li>
+    <li><h3>Only for bragging</h3><p>There's no loot for it, so nobody gets stronger.</p></li>
+    <li><h3>Never too late</h3><p>A second line shows the fastest win, and anyone can beat that later.</p></li>
+  </ul>
+  <p class="ask">Do you want them? React with <span class="tap">🗿</span> on the post in our announcements channel.</p>
+</section>
+
+<section class="band" id="vote"><canvas id="fire" aria-hidden="true"></canvas><div>
+  <h2>Should we make it?</h2>
+  <p>Vote on the post in our announcements channel. <span class="tap">🔥</span> means yes, <span class="tap">❌</span> means no, and <span class="tap">🗿</span> means you want the statues too.</p>
+  <p>If you have an idea for a mob, a boss or a place, put it in mod-requests and it could end up on this page.</p>
+  <button type="button" id="copy">Copy the link for a friend</button>
+</div></section>
+</main>
+<footer class="band">A plan for The Void SMP. Names, numbers and features can change while we build and test.</footer>
+<p id="toast" role="status"></p>
+<div id="award" role="status"><a href="#achievements"><canvas aria-hidden="true"></canvas><span><small>Achievement unlocked!</small><b></b></span></a></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=(x,y=0,s=0)=>{const n=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return n-Math.floor(n)};
+const part=(v,a=0,b=1)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
+
+/* ---------- movement: only what is on screen moves, and one switch stops all of it ---------- */
+const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem('hollow-'+k);localStorage.setItem('hollow-'+k,v)}catch{return null}};
+let still=keep('motion')?keep('motion')==='off':matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.documentElement.classList.toggle('still',still);
+const moving=new Map();
+const sight=new IntersectionObserver(es=>es.forEach(e=>{moving.get(e.target).on=e.isIntersecting;e.target.classList.toggle('on',e.isIntersecting)}),{rootMargin:'0px 0px -8% 0px'});
+const run=(el,draw,fps=15)=>{moving.set(el,{draw,gap:1000/fps-4,last:0,on:false});sight.observe(el);if(still)draw(-1)};
+requestAnimationFrame(function frame(now){requestAnimationFrame(frame);if(!still)for(const m of moving.values())if(m.on&&now-m.last>m.gap){m.last=now;m.draw(now/1000)}});
+let hush;const say=s=>{const p=$('#toast');p.textContent=s;p.classList.add('up');clearTimeout(hush);hush=setTimeout(()=>p.classList.remove('up'),2400)};
+
+/* ---------- the picture: one coast, drawn twice ---------- */
+const folk=(px,x,y,s)=>{px(x,y-2.2,1,.4,s[0]);px(x,y-1.9,1,.6,s[1]);px(x+.16,y-1.7,.2,.2,s[4]);px(x+.64,y-1.7,.2,.2,s[4]);px(x-.15,y-1.3,1.3,.65,s[2]);px(x+.1,y-.65,.8,.65,s[3])};
+const grey=['#6d5a58','#b9a69d','#8b7b78','#6d5a58','#ffffff'];
+const H=45;
+/* rest: also draw the clouds, smoke, beams and Echo that the big picture moves by itself */
+function coast(cv,W,B,dead,rest){
+  cv.width=W*B;cv.height=H*B;
+  const c=cv.getContext('2d'),X=(W-1)/2;
+  const px=(x,y,w,h,f)=>{const a=Math.round((x+X)*B),b=Math.round(y*B);c.fillStyle=f;c.fillRect(a,b,Math.round((x+X+w)*B)-a,Math.round((y+h)*B)-b)};
+  const bl=(x,y,p)=>{px(x,y,1,1,p[0]);for(let i=0;i<3;i++)for(let j=0;j<3;j++){const r=R(x*3+i,y*3+j);if(r<.28)px(x+i/3,y+j/3,1/3,1/3,p[1]);else if(r>.82)px(x+i/3,y+j/3,1/3,1/3,p[2])}};
+  const glow=(x,y,r,col)=>{const gx=(x+X)*B,gy=y*B,g=c.createRadialGradient(gx,gy,0,gx,gy,r*B);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,220,170,0)');c.fillStyle=g;c.fillRect(gx-r*B,gy-r*B,2*r*B,2*r*B)};
+  const pick=(a,d)=>dead?d:a;
+  const sky=pick(['#4f9fe4','#62abe9','#76b8ee','#8ac4f1','#9ecff4','#b2daf6','#c5e4f8','#d6edf9','#e6f5fb'],['#38232a','#48292f','#5c3437','#744140','#8e514a','#a96657','#c17d6b','#d39782','#dfae99']);
+  for(let y=0;y<H;y++)px(-X,y,W,1,sky[Math.min(8,Math.floor(y/3.6))]);
+  if(dead){glow(.5,7.5,15,'rgba(255,205,170,.5)');px(-4,3,9,9,'#ffe9d8');px(-2.33,4.67,5.67,5.67,'#2a171c')}
+  else{px(-4,3,9,9,'#fff3b8');px(-3,4,7,7,'#ffe06a')}
+  if(rest)for(const [x,y,w] of [[-62,6,14],[-40,10,11],[-22,5,10],[12,8,8],[26,4,13],[48,9,15]]){px(x,y,w,1.4,pick('#ffffffd9','#2a171c40'));px(x+2,y-1,w-5,1,pick('#ffffffd9','#2a171c40'))}
+  /* far mountains: whole in our world, broken and floating in the other */
+  for(let x=-X;x<=X;x++){
+    const sink=x>20?(x-20)*(dead?.08:.5):0,h=Math.round(22-4*Math.sin(x*.07+2.2)-2.5*Math.sin(x*.19)-R(x)*1.3+sink),k=Math.sin(x*.17+.4);
+    if(dead&&k>.1&&x<30){px(x,h-6,1,2+5*k,'#9c6459');px(x,h-6,1,.67,'#c99683');px(x,h+5+R(x,7)*2,1,H,'#9c6459')}
+    else{px(x,h,1,H,pick('#8ab6b4','#9c6459'));px(x,h,1,.67,pick('#b9d8d6','#c99683'))}
+  }
+  for(let x=-X;x<=X;x++)px(x,Math.round(28-2*Math.sin(x*.11+4)-1.4*Math.sin(x*.31)+(x>18?(x-18)*(dead?.04:.5):0)),1,H,pick('#6ba36f','#7a4b48'));
+  if(dead){
+    px(-X,25,W,7,'#dfae9938');
+    const beam=(dx,a,b,al)=>{const x0=(18+X-.5)*B,y0=12*B,x1=(dx+X)*B,g=c.createLinearGradient(x0,0,x1,0);g.addColorStop(0,`rgba(255,241,208,${al})`);g.addColorStop(1,'rgba(255,241,208,0)');c.fillStyle=g;c.beginPath();c.moveTo(x0,y0-B*.4);c.lineTo(x1,a*B);c.lineTo(x1,b*B);c.lineTo(x0,y0+B*.4);c.fill()};
+    if(rest){beam(72,3,19,.85);beam(-34,12,22,.5)}
+  }
+  /* ground, cut open so the caves show */
+  const g=x=>Math.round(x<-38?Math.max(14,30-(-38-x)*.6+1.6*Math.sin(x*.7)):x<-9?31-1.4*Math.abs(Math.sin((x+9)*.16)):x<=11?31:x<=22?30:Math.min(41,31+(x-22)*.75+R(x,3)*1.4));
+  const top=pick(['#6cbf4b','#55a53a','#8ad465'],['#ecdacd','#cfb8aa','#fff6ee']),dirt=pick(['#8a5f3e','#744d31','#9c7050'],['#5f4342','#4c3435','#735350']),stone=pick(['#8d8d92','#77777d','#a0a0a5'],['#47353a','#392a2f','#57434a']),sand=pick(['#e6d6a0','#d6c288','#f2e6bb'],['#c9a898','#b18c7c','#e2cabc']),snow=pick(['#f4f8fb','#dde7ee','#ffffff'],['#ecdacd','#cfb8aa','#fff6ee']);
+  const cave=(x,y)=>((x+14)/10)**2+((y-38.6)/3.1)**2<1||((x-7)/7)**2+((y-40)/2.3)**2<1;
+  for(let x=-X;x<=X;x++){const t=g(x);
+    for(let y=t;y<H;y++){const d=y-t;
+      if(cave(x,y)){px(x,y,1,1,pick('#3b3a40','#150d11'));continue}
+      if(x>23)bl(x,y,d<3?sand:stone);
+      else if(d===0){bl(x,y,dirt);const p=t<20?snow:top;for(let i=0;i<3;i++)px(x+i/3,y,1/3,R(x*3+i,9)<.4?.67:.4,p[R(x*3+i,4)<.3?1:R(x*3+i,4)>.8?2:0])}
+      else bl(x,y,d<3?dirt:stone)}
+    if(!dead&&x>23&&t>33){px(x,33,1,t-33,'#2f80cbd9');px(x,33,1,.4,'#a9d6f5')}
+  }
+  /* cave life */
+  if(dead){glow(-13.5,38,11,'rgba(127,216,189,.42)');glow(7.5,40,8,'rgba(127,216,189,.36)');
+    for(let x=-23;x<=13;x++){for(let y=33;y<44;y++)if(cave(x,y)&&!cave(x,y-1)&&R(x,1)>.3){const l=1+R(x,2)*2.2;px(x+.33,y,.33,l,'#5fbfa2');px(x+.33,y+l,.33,.33,'#e2fff5')}
+      for(let y=34;y<45;y++)if(cave(x,y)&&!cave(x,y+1)&&R(x,6)>.55){px(x+.33,y+.33,.33,.67,'#5fbfa2');px(x,y,1,.33,'#a8f0da')}}}
+  else for(const [x,y,o] of [[-26,37,'#2b2b2f'],[-25,38,'#2b2b2f'],[-3,37,'#d9a27a'],[-2,38,'#d9a27a'],[16,38,'#5fe3e0'],[17,39,'#5fe3e0'],[-33,40,'#d9a27a'],[-20,43,'#5fe3e0']]){px(x+.33,y,.33,.33,o);px(x,y+.33,.33,.33,o);px(x+.67,y+.67,.33,.33,o)}
+  if(!dead){glow(-14,39,6,'rgba(255,200,110,.6)');px(-14,39.6,.33,1,'#7a5230');px(-14,39.2,.33,.4,'#ffe06a')}
+  /* trees */
+  const log=pick(['#6b4a2f','#573a24','#7d5a3b'],['#53403f','#423131','#6d5755']),leaf=pick(['#4f9e3a','#3f862d','#68b850'],[]);
+  for(const [x,h] of [[-13,5],[-18,6],[-23,4],[-28,7],[-33,5],[-37,6],[-43,4],[-50,5],[-57,4]]){const y=g(x);
+    for(let i=1;i<=h+(dead?1:0);i++)bl(x,y-i,log);
+    if(dead){const t=y-h;for(const [a,b,w,k] of [[1,.4,2.2,.5],[3,0,.5,-1.6],[-2.3,2.2,2.3,.5],[-2.3,.8,.5,1.6],[1,3,1.4,.4],[-.9,-1,.5,2]])px(x+a,t+b+(k<0?k+.5:0),w,Math.abs(k)+.1,log[0])}
+    else for(let a=-2;a<=2;a++)for(let b=-2;b<=1;b++){if(b===-2&&Math.abs(a)>1)continue;if(Math.abs(a)===2&&R(x+a,b)<.25)continue;bl(x+a,y-h+b,leaf)}
+  }
+  /* the cottage */
+  const plank=pick(['#b98d56','#a27845','#c99e68'],['#74605a','#5f4d49','#8a746d']),roof=pick(['#9b3f34','#84332a','#b25447'],['#4e3536','#3f2a2c','#614446']),cob=pick(['#8d8d92','#6f6f75','#a6a6ab'],['#5d4c4d','#4a3b3d','#72605f']);
+  px(-6,26,13,5,pick('#6b4a2c','#1a1014'));
+  for(let x=-6;x<=6;x++)for(let y=26;y<=30;y++){
+    if(x>=2&&x<=4&&(y===27||y===28)){px(x,y,1,1,pick('#bfe9ff','#120a0d'));continue}
+    if((x===-4||x===-3)&&y>=28){px(x,y,1,1,pick('#6b4526','#120a0d'));continue}
+    if(dead&&Math.abs(x)<6&&R(x,y,9)<.2)continue;
+    bl(x,y,Math.abs(x)===6?log:y===30?cob:plank)}
+  if(!dead){px(3,26.8,.3,2.2,'#7d5a3b');px(-3.3,29.3,.33,.33,'#ffe06a')}
+  else if(rest){px(2.5,27.6,.45,.45,'#ff6a3d');px(3.9,27.6,.45,.45,'#ff6a3d')}
+  for(let k=0;k<4;k++){const y=25-k,w=7-k*2;for(let x=-w;x<=w;x++){if(dead&&(R(x,y,5)<.2||(x>0&&x<5&&y<25)))continue;bl(x,y,roof)}}
+  for(let y=dead?23:20;y<=23;y++)bl(4,y,cob);
+  if(!dead){if(rest)for(const [x,y,s] of [[4.2,18.4,1],[5,16.6,1.3],[6.2,14.8,1.6]])px(x,y,s,s,'#ffffffa6')}
+  else for(const [x,l] of [[-6,3.4],[-5.4,2],[-1.7,2.6],[5.8,3]])px(x,26,.33,l,'#7d8650');
+  /* people and animals */
+  if(dead)glow(10.6,29.6,7,'rgba(255,226,160,.6)');
+  folk(px,9,31,['#4a2f1e','#d9a27a','#22a39c','#3a3f8f','#1c1216']);
+  if(dead){px(10.3,29.7,.7,.8,'#fff3cf');px(10.45,29.3,.4,.4,'#1c1216');if(rest)folk(px,-10,g(-10),grey)}
+  else{const y=g(-10);px(-11,y-1.6,2.4,1,'#5b4030');px(-10.4,y-1.6,.8,.6,'#f4f1ea');px(-11.9,y-1.9,1,.9,'#5b4030');px(-11.9,y-1.3,1,.33,'#f4d9c9');px(-10.9,y-.6,.4,.6,'#46301f');px(-9.1,y-.6,.4,.6,'#46301f');
+    for(const x of [-8,-7.3,7.5,8.1,12.4,-16,-21,-30])px(x,g(Math.floor(x))-.6,.33,.6,R(x)<.5?'#f2d13d':'#e5533d')}
+  /* the lighthouse */
+  const wa=pick(['#f4f1ea','#dcd8cf','#ffffff'],['#a8918a','#8f7871','#c0aca4']),re=pick(['#d8453a','#b93830','#ea6a5e'],['#7d4540','#683735','#925853']);
+  for(let y=14;y<30;y++){const w=y>21?2:1;for(let x=-w;x<=w;x++)bl(17+x,y,Math.floor((y-14)/3)%2?re:wa);px(17+w+.6,y,.4,1,'#00000030')}
+  px(16.8,16,.5,1,'#2a171c');px(16.8,23,.5,1,'#2a171c');px(16.5,28,1.2,2,'#3a2326');
+  px(15,13,5,1,pick('#4a4a52','#3a2326'));px(16,11,3,2,pick('#cfefff','#fff8e2'));px(16,11,.25,2,'#2a171c');px(18.75,11,.25,2,'#2a171c');
+  for(let x=16;x<=18;x++)bl(x,10,re);bl(17,9,re);
+  if(dead)glow(17.5,12,10,'rgba(255,241,208,.85)');
+  /* the boat, then the whale */
+  const hull=pick(['#7a4d2b','#643d20','#8f6139'],['#4f3936','#3f2c2a','#664b47']);
+  if(!dead){for(let x=30;x<=36;x++)bl(x,32,hull);for(let x=31;x<=35;x++)bl(x,33,hull);px(33,23,.5,9,'#5b3a20');for(let k=0;k<7;k++)px(33.6,24+k,1+k*.55,1,k%2?'#f4f1ea':'#ffffff');
+    px(44,36,11,3,'#2a5f96');px(45,35.4,8,.8,'#2a5f96');px(55,35,1.4,1.6,'#2a5f96');px(56,34.2,1,1.4,'#2a5f96');px(44,38.2,7,.8,'#a9c9e2');px(45.4,36.7,.4,.4,'#0e2438')}
+  else{const y=g(33);for(let x=30;x<=36;x++){if(R(x,2)>.22)bl(x,y-2+(x>33?1:0),hull);if(x>30&&x<36)bl(x,y-1,hull)}px(32,y-7,.5,5,'#4f3936');px(32.5,y-6.4,2.2,1.6,'#d9c2b4');px(32.5,y-4.8,1,1.2,'#d9c2b4');
+    const b='#fbeee3';px(43,35.6,14,.6,b);for(let i=0;i<6;i++){px(44+i*2,36,.5,3.4,b);px(44.3+i*2,39.2,.5,1.2,b)}px(39.4,36,4,2.6,b);px(38.6,37.6,2,1,b);px(40.6,36.7,.8,.8,'#2a171c');px(57,34.8,1.6,.5,b);px(58.2,34,1,.8,b)}
+}
+/* what moves in the picture. The Echo only moves when it is covered, so nobody sees it walk. */
+const scene=$('#scene'),wipe=$('#wipe'),day=$('#day'),fall=$('#fall'),S=6,haunts=[-10,-3.8,7.1];
+let wide=1,unit=1,echo=0,met=false,touched=false;
+const pen=cv=>{const c=cv.getContext('2d'),X=(wide-1)/2;c.clearRect(0,0,cv.width,cv.height);return [c,(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(Math.round((x+X)*S),Math.round(y*S),Math.max(1,Math.round(w*S)),Math.max(1,Math.round(h*S)))},X]};
+const clouds=[[-62,6,14,.5],[-40,7,11,.35],[-22,4,10,.6],[12,7,8,.4],[26,3,13,.55],[48,6,15,.45]];
+const drift=(px,t,col)=>{const span=wide+34;for(const [x,y,w,v] of clouds){const a=((x+t*v+span/2)%span+span)%span-span/2;px(a,y,w,1.4,col);px(a+2,y-1,w-5,1,col)}};
+const bits=Array.from({length:110},(_,i)=>[R(i,1),R(i,2),.0016+R(i,3)*.0032]);
+const paint=now=>{const t=Math.max(0,now);
+  {const [,px,X]=pen(day);
+    drift(px,t,'#ffffffd9');
+    for(let i=0;i<4;i++){const k=(t/5+i/4)%1;px(4.1+k*2.8+Math.sin(k*7+i)*.3,19.3-k*6.5,.7+k*.9,.7+k*.9,`rgba(255,255,255,${(.75*(1-k)).toFixed(2)})`)}
+    const far=(t*2.4)%(wide+70)-wide/2-16;for(const [i,dx,dy] of [[0,0,0],[1,-2.6,1.1],[2,-3.4,-1.3]]){const up=Math.floor(t*5+i)%2?-.33:.17,x=far+dx,y=12+dy+Math.sin(t*.9+i)*.6;px(x-.8,y+up,.8,.33,'#2c4a5e');px(x,y,.4,.4,'#2c4a5e');px(x+.4,y+up,.8,.33,'#2c4a5e')}
+    for(let i=0;i<16;i++)if(Math.sin(t*1.6+i*2.4)>.1)px(28+(i*6.7+t*.7)%Math.max(4,X-28),33.4+i%3*.7,1.4,.33,'#cfe9fa');
+    px(-14,39.1,.33,.5,Math.floor(t*7)%3?'#ffe06a':'#ffab3d')}
+  const [c,px,X]=pen(fall),turn=now<0?1:Math.cos(t*.42),size=Math.abs(turn),x0=(17.5+X)*S,y0=12*S;
+  drift(px,t*.6,'#2a171c40');
+  for(const [len,al] of [[54,.85],[-52,.5]]){const x1=x0+len*turn*S,g=c.createLinearGradient(x0,0,x1,0);g.addColorStop(0,`rgba(255,241,208,${(al*(.35+.65*size)).toFixed(2)})`);g.addColorStop(1,'rgba(255,241,208,0)');c.fillStyle=g;c.beginPath();c.moveTo(x0,y0-S*.4);c.lineTo(x1,y0-9*size*S);c.lineTo(x1,y0+7*size*S);c.lineTo(x0,y0+S*.4);c.fill()}
+  if(size<.3){const f=1-size/.3,r=f*14*S+1,g=c.createRadialGradient(x0,y0,0,x0,y0,r);g.addColorStop(0,`rgba(255,246,222,${(f*.8).toFixed(2)})`);g.addColorStop(1,'rgba(255,246,222,0)');c.fillStyle=g;c.fillRect(x0-r,y0-r,2*r,2*r)}
+  if(now<0||t%5.3>.2){const o=Math.sin(t*.8)>.4?.4:0;px(2.4+o,27.6,.45,.45,'#ff6a3d');px(3.8+o,27.6,.45,.45,'#ff6a3d')}
+  folk(px,haunts[echo],31,grey);
+  px(10.45,29.85,.4,.4,Math.floor(t*6)%4?'#fffbe6':'#ffcf7a');
+  for(const [x,a,z,p] of [[-19,36.8,40.5,0],[-14.6,36,41,.4],[-9.4,36.4,41,.7],[4.6,38.6,41.6,.2],[9.3,38.4,41.6,.55]]){const k=(t*.45+p)%1;if(k<.6)px(x,a+(z-a)*(k/.6)**2,.25,.4,'#b5f5e0')}
+  c.fillStyle='#fff2e6b3';for(const q of bits){if(now>=0){q[1]+=q[2];q[0]+=q[2]*.35;if(q[1]>1){q[1]=0;q[0]=(q[0]+.37)%1}if(q[0]>1)q[0]-=1}c.fillRect(Math.round(q[0]*fall.width),Math.round(q[1]*fall.height),2,2)}
+};
+/* draws one or two coasts to fill a box, and returns how many blocks wide it is and how big a block is */
+const fill=(box,pics,over=[])=>{const w=box.clientWidth,h=box.clientHeight,d=Math.min(devicePixelRatio||1,2),B=Math.ceil(h*d/H),n=Math.ceil(w*d/B/2)*2+1,u=B/d,k=n+','+B;
+  if(box.dataset.k!==k){box.dataset.k=k;for(const [cv,dead,rest] of pics)coast(cv,n,B,dead,rest);for(const cv of over){cv.width=n*S;cv.height=H*S}}
+  for(const cv of [...pics.map(p=>p[0]),...over]){cv.style.width=n*u+'px';cv.style.height=H*u+'px';cv.style.left=(w-n*u)/2+'px';cv.style.top=0}
+  return [n,u]};
+new ResizeObserver(()=>{[wide,unit]=fill(scene,[[$('#alive'),false],[$('#ruin'),true]],[day,fall]);paint(still?-1:performance.now()/1000)}).observe(scene);
+run(scene,paint);
+const set=(v,hand)=>{scene.style.setProperty('--v',v/100);wipe.value=v;if(!hand)return;touched=true;if(v<2)earn('familiar');
+  const w=scene.clientWidth,edge=(22+(w-44)*v/100-w/2)/unit+.5,spot=haunts[echo];
+  if(edge<spot-.5&&spot>-w/2/unit){met=true;if(echo===2)earn('behind')}else if(met&&edge>spot+2&&echo<2){met=false;echo++;if(still)paint(-1)}};
+wipe.addEventListener('input',()=>set(+wipe.value,true));
+const drag=e=>{const r=scene.getBoundingClientRect();set(Math.max(0,Math.min(100,(e.clientX-r.left-22)/(r.width-44)*100)),true)};
+scene.addEventListener('pointerdown',e=>{if(e.target===wipe)return;drag(e);scene.setPointerCapture(e.pointerId)});
+scene.addEventListener('pointermove',e=>{if(scene.hasPointerCapture(e.pointerId))drag(e)});
+/* a small nudge at the start shows that the picture can be dragged */
+setTimeout(()=>{if(still||touched)return;const a=performance.now();requestAnimationFrame(function go(n){if(still||touched)return;const k=(n-a)/2600;if(k>=1)return set(50);set(50+Math.sin(Math.max(0,k)*Math.PI*2)*13*(1-k*.4));requestAnimationFrame(go)})},1100);
+
+/* ---------- biomes ---------- */
+const biomes=[
+['forests','Ashen Forest','Ash never stops falling. It buries paths, torches and chests, so dig to find what people left behind.','Ashwood and buried chests',['#8a5f3e','#744d31','#9c7050','#5fae42'],['#5a3f3e','#4a3233','#6b4d4a','#fff3ea']],
+['plains','The Long Grass','The grass is taller than you. If a patch moves and there is no wind, leave.','Rope fibre and the Old Capital',['#8fc257','#78ab43','#a9d873'],['#b3945f','#8f7244','#d9bd88']],
+['caves','Glowroot Caverns','The only natural light in the dimension. The roots are pressed into the oil your lantern burns.','Lantern oil and glowing blocks',['#8d8d92','#77777d','#a6a6ab'],['#3b3a40','#2a292e','#7fd8bd']],
+['oceans','Drained Ocean','You can walk the seabed between the wrecks. Some nights a ghost tide returns, so climb when you hear the bell.','Driftwood and ship cargo',['#3b8ad0','#2f74b8','#6fb0e6'],['#a98270','#8c6656','#f2dfd2']],
+['swamps','Rotting Marsh','Stand still and you sink. Whole villages lie under the mud with their lamps still on.','Potion plants and sunken houses',['#5e7a3c','#4a632e','#76934e'],['#4c4330','#383122','#6f6c3a']],
+['mountains','Shattered Peaks','The mountains broke apart and now they float. Gravity is weaker, so you can jump gaps you shouldn\'t.','Windstone and giant nests',['#9a9aa0','#82828a','#b4b4ba','#f6f9fb'],['#8a6a66','#6f5350','#b99a92']],
+['jungles','The Strangle','Vines grow back a few minutes after you cut them. The way in is not the way out.','Strangler wood and rare seeds',['#3f8f33','#2f7427','#57ad46'],['#3a2b28','#291d1c','#77854c']],
+['snow','Frozen Silence','Every sound carries. Running, mining and talking all tell something where you are.','Silent ice and old bells',['#f3f8fb','#dfe9ef','#ffffff'],['#7ba0ad','#668a97','#cfe6ea']],
+['deserts','Glass Desert','The sand melted into mirrors. Check that your reflection is still copying you.','Mirror glass and hourglass sand',['#e6d28f','#d0b972','#f2e6bb'],['#c79c8a','#a87a69','#ffffff']],
+['deep dark','The Rift','Light dies here. Lanterns burn three times faster and maps stop working.','Riftstone and the last diary pages',['#16414d','#0e2c35','#39a3a8'],['#160d11','#0a0608','#ff6a3d']]];
+$('#biomes').innerHTML=biomes.map(b=>`<li><div class="twin" aria-hidden="true"><canvas></canvas><canvas></canvas></div><div><h3>${b[1]}</h3><small>Where our ${b[0]} ${/snow|dark/.test(b[0])?'is':'are'}</small><p>${b[2]}</p><i>${b[3]}</i><a class="go" href="#creatures" data-home="${b[1]}">See what lives here</a></div></li>`).join('');
+const skin=biomes.flatMap((b,k)=>[0,1].map(z=>{const n=k*2+z,p=b[4+z];return Array.from({length:256},(_,q)=>{const i=q>>4,j=q&15,r=R(i,j,n)*.6+R(i>>1,j>>1,n+5)*.4;return p[3]&&j<4+R(i,n)*3?p[3]:r<.36?p[1]:r>.7?p[2]:p[0]})}));
+const lay=(cv,at)=>{const c=cv.getContext('2d');cv.width=cv.height=16;for(let q=0;q<256;q++){c.fillStyle=at(q);c.fillRect(q>>4,q&15,1,1)}};
+/* each block dies when you first see it, and comes back while you point at it */
+$$('#biomes li').forEach((li,k)=>{const [a,z]=li.querySelectorAll('canvas'),live=skin[k*2],dead=skin[k*2+1];let v=1,goal=1,fresh=true;
+  const show=()=>lay(z,q=>R(q,k,21)<v?dead[q]:live[q]);lay(a,q=>live[q]);show();
+  run(li,t=>{if(t<0)v=goal=1;else if(fresh){fresh=false;v=0}else if(v===goal)return;else v=v<goal?Math.min(goal,v+.06):Math.max(goal,v-.12);show()});
+  li.addEventListener('pointerenter',()=>goal=0);li.addEventListener('pointerleave',()=>goal=1)});
+
+/* ---------- faces ---------- */
+const ink={k:'#120b0e',d:'#33262a',g:'#5c4f50',h:'#8b7b78',a:'#b9a69d',w:'#f3e7dc',r:'#ff6a3d',R:'#a8320f',y:'#ffe29a',o:'#c98a3c',b:'#6b4a35',B:'#4f3628',t:'#8fe8cd',T:'#3c8f7c',u:'#5d93b1',U:'#2c4a5e',i:'#dcf0f3',I:'#93b8c4',p:'#d295a5',P:'#7d4a5e',l:'#8a9a4a',L:'#566030',s:'#dcbf8a',S:'#a8834e'};
+const face=(cv,s,more={})=>{const c=cv.getContext('2d'),rows=s.split('/');cv.width=cv.height=rows.length;rows.forEach((row,y)=>[...row].forEach((k,x)=>{const f=more[k]||ink[k];if(f){c.fillStyle=f;c.fillRect(x,y,1,1)}}))};
+const listener='i......i/ii.II.ii/iiIIIIii/iIIIIIIi/.IIIIII./.IIkkII./.IkkkkI./..IIII..';
+const all='Everywhere';
+const mobs=[
+['Echo',all,'Looks like a player who died there. It copies your moves, until it stops copying.','gggggggg/gggggggg/ghhhhhhg/hhhhhhhh/hwwhhwwh/hhhgghhh/hhkkkkhh/hhhhhhhh'],
+['Hollow Hound',all+', can be tamed','Hunts in packs. Feed one that is alone and it is yours.','d......d/dd....dd/dddddddd/dyddddyd/dddddddd/.ddhhdd./.dhkkhd./..hhhh..',1],
+['Lamplighter',all+', friendly','A trader who walks the dark roads. Prices change every day.','.PPPPPP./PPPPPPPP/PPkkkkPP/PkykkykP/PkkkkkkP/PPkyykPP/PPPPPPPP/.PPyyPP.',1],
+['Ash Stalker','Ashen Forest','Only moves when nobody is looking at it.','dddddddd/ddddaddd/dddddddd/drrddrrd/dddddddd/dadddddd/ddkkkkdd/dddddadd'],
+['Cinderling','Ashen Forest','Steals torches and runs. Follow it to find its hoard.','..r..r../.rRRRRr./RRkRRkRR/RRyRRyRR/RRRRRRRR/RkyyyykR/.RkkkkR./..RRRR..'],
+['Scarecrow','The Long Grass','There are always five in a field. If you count six, run.','..bbbb../bbbbbbbb/ssssssss/skksskks/ssssssss/sksksksk/SsSsSsSs/.sS..Ss.'],
+['City Guard','The Long Grass','Still guards the Old Capital. Walk past and it lets you. Run and it won\'t.','hhhhhhhh/hghhhhgh/hhhhhhhh/kkkkkkkk/kyykkyyk/hkkhhkkh/hhkhhkhh/ghhhhhhg'],
+['Glowback','Glowroot Caverns, friendly','A huge, calm animal. Put a saddle on it and it lights the way.','LLtLLLtL/LLLLLLLL/LtLLLLLL/lkwllwkl/llllllll/lBBBBBBl/lBkBBkBl/llBBBBll',1],
+['Lampworm','Glowroot Caverns, friendly','Harmless. Keep one in a jar as a small lamp.','......../..tttt../.tTTTTt./tTkTTkTt/tTTTTTTt/.tTyyTt./..tttt../........',1],
+['Bone Leviathan','Drained Ocean','Swims through the ground as if the sea were still there.','.wwwwww./wwwwwwww/wkkwwkkw/wkkwwkkw/wwwkkwww/wwwwwwww/wkwkwkwk/.wkwkwk.'],
+['Drowned Crew','Drained Ocean','Still sailing a ship that sank. Don\'t touch the cargo.','UUUUUUUU/UuUuUuUU/aaaaaaaa/akkaakka/aukaakua/aaakkaaa/akakakak/.aaaaaa.'],
+['Angler','Drained Ocean','That lantern in the distance is not your friend.','...yy.../...yy.../.UUkkUU./UUUUUUUU/UwkUUkwU/UUUUUUUU/UwkwkwkU/.UUUUUU.'],
+['Sinker','Rotting Marsh','Hands in the mud. They only grab people who stop moving.','......../.b....b./bbb..bbb/.bbbbbb./bblbblbb/bbbbbbbb/LbbbbbbL/LLLLLLLL'],
+['Mimic Villager','Rotting Marsh','Offers you trades that are far too good.','ssssssss/ssssssss/sBBBBBBs/srkSSkrs/sssSSsss/sssSSsss/skwkwkws/sskkkkss'],
+['Moth Swarm','Shattered Peaks','Comes to any light. Put your lantern out, or throw it away.','a......a/.a....a./..aaaa../.aaaaaa./akkaakka/akraarka/.aahhaa./..hhhh..'],
+['Gale Ray','Shattered Peaks','Knocks climbers off the edge, then dives after them.','......../I......I/II.II.II/IIIIIIII/iIkIIkIi/.iiiiii./..iiii../...ii...'],
+['Vine Puppet','The Strangle','A dead explorer moved by vines. Cut the vines, not the body.','LLlLLlLL/LhLhhLhL/hhLhhhLh/hkkhhkkh/hhLhhhhh/hLhkkhLh/hLhhhhLh/LL.hh.LL'],
+['Bloom','The Strangle','Smells like food, and makes you walk closer.','.pp..pp./pPPppPPp/pPyyyyPp/.pykkyp./.pykkyp./pPyyyyPp/pPPppPPp/.pp..pp.'],
+['Listener','Frozen Silence','Blind. It hunts by sound, and that includes your mic.',listener],
+['Frostbitten','Frozen Silence','Frozen solid, until the heat of your lantern wakes them.','iiiiiiii/iBBBBBBi/IssiissI/isssisss/iwuiiuwi/IssSSssi/isiiiisI/iiIiiIii'],
+['Reflection','Glass Desert','Climbs out of the mirror wearing the same gear as you.','BBBBIIII/BBBBIIII/BsssiiiI/ssssiiii/swusiIwi/sssSIiii/ssbbIIii/ssssiiii'],
+['Shardback','Glass Desert','A glass scorpion. When its shell breaks, every piece hurts.','i..oo..i/.iooooi./oooooooo/okkookko/oooooooo/oSooooSo/.oRRRRo./..o..o..'],
+['Unmade','The Rift','Overworld mobs, put back together wrong.','llllpppp/lllLpppp/lkklpwkp/lkklpppp/kkkkwwww/kPPkwkkw/kkkkwwww/kkkkwkwk'],
+['Snuffer','The Rift','Eats light. It goes for your torches first, then your lantern.','kkkkkkkk/kkkkkkkk/kPkkkkPk/kkkkkkkk/kyyyyyyk/kyrrrryk/kyyyyyyk/kkkkkkkk']];
+const mine='BBBBBBBB/BBBBBBBB/BssssssB/ssssssss/swussuws/sssSSsss/ssBBBBss/ssssssss';
+$('#mobs').innerHTML=mobs.map(m=>`<li><button type="button" class="hit" aria-label="${m[4]?'Pet':'Hit'} the ${m[0]}"><canvas class="face"></canvas></button><div><h3>${m[0]}</h3><small${m[4]?' class="ok"':''}>${m[1]}</small><p>${m[2]}</p></div></li>`).join('');
+$$('#mobs .face').forEach((cv,i)=>face(cv,mobs[i][3]));
+const born=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');born.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('#mobs li').forEach(li=>born.observe(li));
+
+/* show the mobs of one biome */
+const lives=(m,h)=>!h||m[1].startsWith(h),chips=$('#filter');
+chips.innerHTML=['',all,...biomes.map(b=>b[1])].map((h,i)=>`<button type="button" data-home="${h}" aria-pressed="${!i}">${i>1?'<canvas aria-hidden="true"></canvas>':''}${h||'All'} <span>${mobs.filter(m=>lives(m,h)).length}</span></button>`).join('');
+$$('#filter canvas').forEach((cv,k)=>lay(cv,q=>skin[k*2+1][q]));
+document.addEventListener('click',e=>{const from=e.target.closest('[data-home]');if(!from)return;const h=from.dataset.home,k=biomes.findIndex(b=>b[1]===h);
+  for(const b of chips.children){const on=b.dataset.home===h;b.setAttribute('aria-pressed',on);if(on)chips.scrollTo({left:b.offsetLeft-chips.offsetLeft-(chips.clientWidth-b.offsetWidth)/2})}
+  $$('#mobs li').forEach((li,i)=>{li.hidden=!lives(mobs[i],h);li.classList.remove('in');void li.offsetWidth;li.classList.add('in')});
+  $('#here').innerHTML=k<0?'':`Mini-boss in this biome: <a href="#mini-bosses">${minis[k][0]}</a>`});
+
+/* hit a mob three times and its head goes on your wall */
+const got=new Set((keep('heads')||'').split(',').filter(x=>/^\d+$/.test(x)&&+x<mobs.length).map(Number)),hearts=mobs.map(()=>3),wall=$('#wall');
+wall.innerHTML=mobs.map(()=>'<canvas width="8" height="8"></canvas>').join('');
+const hang=i=>{face(wall.children[i],mobs[i][3]);wall.children[i].classList.add('hung');$$('.hit')[i].classList.add('got')};
+const tally=()=>{const n=got.size,full=n===mobs.length;wall.setAttribute('aria-label',`${n} of ${mobs.length} heads on your wall`);$('#again').hidden=!n;if(full)echo=2;
+  $('#count').textContent=full?'You have all 24 heads. Now go back to the top and look who is standing behind you.':`Hit a mob three times to take its head, or pet the friendly ones. You have ${n} of ${mobs.length}.`};
+const burst=(b,i,soft)=>{if(still)return;const s=mobs[i][3].replace(/\//g,'');for(let q=0;q<(soft?4:22);q++){const n=Math.floor(Math.random()*64),p=document.createElement('i');p.className=soft?'bit heart':'bit';p.style.cssText=`left:${n%8*12.5}%;top:${(n>>3)*12.5}%;--c:${soft?'#ff6f80':ink[s[n]]||'#4a343a'};--x:${Math.round((Math.random()-.5)*90)}px;--y:${Math.round(-20-Math.random()*50)}px`;p.addEventListener('animationend',e=>{e.stopPropagation();p.remove()});b.append(p)}};
+$('#mobs').addEventListener('click',e=>{const b=e.target.closest('.hit');if(!b)return;const i=$$('.hit').indexOf(b),kind=mobs[i][4];
+  b.classList.remove('hurt','pet');void b.offsetWidth;b.classList.add(kind?'pet':'hurt');if(kind)burst(b,i,true);
+  hearts[i]--;b.style.setProperty('--hp',hearts[i]/3*100);b.classList.toggle('low',!kind&&hearts[i]>0);if(hearts[i])return;
+  hearts[i]=3;if(!kind)burst(b,i);if(i===1)earn('hound');if(got.has(i))return;
+  got.add(i);keep('heads',[...got].join());hang(i);tally();say(`${mobs[i][0]} ${kind?'is your friend now':'dropped its head'}. ${got.size} of ${mobs.length}`);if(got.size===mobs.length)earn('heads')});
+$('#again').addEventListener('click',()=>{got.clear();keep('heads','');$$('.hit').forEach(b=>b.classList.remove('got'));for(const cv of wall.children){cv.width=8;cv.classList.remove('hung')}tally()});
+got.forEach(hang);tally();
+
+/* ---------- two small films: a build gets copied and falls apart, and your Echo gets up ---------- */
+const tint=(src,col)=>{const cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=src.width;cv.height=src.height;c.drawImage(src,0,0);c.globalCompositeOperation='source-atop';c.fillStyle=col;c.fillRect(0,0,cv.width,cv.height);return cv};
+{
+const [ours,copy]=$$('#decay canvas'),G=12,across=17,tall=15,sky=17,o=ours.getContext('2d'),c=copy.getContext('2d');
+const shot=dead=>{const cv=document.createElement('canvas');coast(cv,across,G,dead,false);return cv},whole=shot(false),fallen=shot(true);
+for(const cv of [ours,copy]){cv.width=across*G;cv.height=tall*G}
+const cells=Array.from({length:across*tall},(_,i)=>{const x=i%across,y=Math.floor(i/across);return [x,y,(1-y/tall)*.7+R(x,y,11)*.29,y/tall*.5+R(x,y,12)*.49]});
+run($('#decay'),t=>{const T=t<0?9:t%10,k=part(T,.3,2.2)+part(T,3,5.6);
+  o.drawImage(whole,0,-sky*G);
+  for(let i=0;i<3;i++){const q=(Math.max(0,t)/4+i/3)%1;o.fillStyle=`rgba(255,255,255,${(.7*(1-q)).toFixed(2)})`;o.fillRect(Math.round((12.2+q*1.6)*G),Math.round((2.2-q*2.6)*G),Math.round((.7+q*.6)*G),Math.round((.7+q*.6)*G))}
+  c.fillStyle='#1c1216';c.fillRect(0,0,copy.width,copy.height);
+  for(const [x,y,up,down] of cells){const from=k-1>down?fallen:k>up?whole:0;if(from)c.drawImage(from,x*G,(y+sky)*G,G,G,x*G,y*G,G,G)}
+  if(k>=2&&(t<0||t%3.1>.15)){c.fillStyle='#ff6a3d';c.fillRect(10.4*G,10.6*G,5,5);c.fillRect(11.8*G,10.6*G,5,5)}},12);
+
+const rise=$('#rise'),r=rise.getContext('2d');rise.width=104;rise.height=46;
+const q=(x,y,w,h,k)=>{r.fillStyle=k;r.fillRect(Math.round(x),Math.round(y),w,h)};
+const body=(look,shirt,arm,legs,shoe)=>{const cv=document.createElement('canvas'),b=cv.getContext('2d'),h=document.createElement('canvas'),f=(x,y,w,t,k)=>{b.fillStyle=k;b.fillRect(x,y,w,t)};cv.width=16;cv.height=32;face(h,look);
+  f(0,8,16,12,shirt);f(0,14,4,6,arm);f(12,14,4,6,arm);f(4,20,8,12,legs);f(4,29,8,3,shoe);for(const [x,y] of [[3,8],[11,8],[15,8],[7,20],[11,20]])f(x,y,1,12,'#0000002e');b.drawImage(h,4,0);return cv};
+const hero=body(mine,'#22a39c','#dcbf8a','#3a3f8f','#2a2226'),sore=tint(hero,'#ff1e0a80'),shade=body(mobs[0][3],'#8b7b78','#a5938c','#6d5a58','#4f3f3e');
+const label=(x,y)=>{q(x,y,13,7,'#140b0eb0');['101101010010010','111101101101111','101101101101111'].forEach((g,n)=>[...g].forEach((v,i)=>v>0&&q(x+1+n*4+i%3,y+1+Math.floor(i/3),1,1,'#ffffff')))};
+run(rise,t=>{const T=t<0?8:t%9.5,fell=part(T,1.5,2),up=part(T,2.7,3.4),wake=part(T,4,5.4);
+  ['#48292f','#5c3437','#744140','#8e514a','#a96657'].forEach((k,i)=>q(0,i*9,104,9,k));
+  q(82,5,13,13,'#ffe9d8');q(84,7,9,9,'#2a171c');for(let x=0;x<104;x+=4)q(x,31+Math.sin(x*.09)*4+R(x)*2,4,14,'#6b4343');
+  if(T<2.6){r.save();r.translate(38,42);r.rotate(-Math.round(fell*5)/5*Math.PI/2);r.drawImage(T>1.3&&T<1.8?sore:hero,-8,-32);r.restore();if(T<1.4)label(32,1)}
+  else if(T<3.1)for(let i=0;i<12;i++)q(12+R(i)*26,36-R(i,2)*10-(T-2.6)*18,2,2,'#f3e7dc');
+  if(up){const y=42-up*15;q(33,y-2,10,2,'#8b8084');q(31,y,14,15,'#8b8084');q(31,y,1,15,'#a79a9d');q(44,y,1,15,'#6a5f63');q(37,y+3,2,8,'#4a3f43');q(35,y+5,6,2,'#4a3f43')}
+  if(wake){const look=wake===1&&t>=0?Math.round(Math.sin(t*1.4)):0;r.drawImage(shade,0,8,16,24,58,50-wake*32,16,24);r.drawImage(shade,4,0,8,8,Math.round(62+look),Math.round(42-wake*32),8,8);if(wake===1)label(60,1)}
+  q(0,42,104,1,'#ecdacd');q(0,43,104,3,'#5f4342');
+  for(let i=0;i<16;i++)q((R(i,5)*104+Math.max(0,t)*2*(1+R(i)))%104,(R(i,6)*46+Math.max(0,t)*5*(1+R(i,8)))%46,1,1,'#fff2e6b3')},12);
+}
+
+/* ---------- mini-bosses ---------- */
+const minis=[
+['Cinderwood','Ashen Forest','Looks like any burnt tree until it moves, then sets the forest on fire around you.','.r..y.r./ryr.ryry/bBbBbbBb/BbBBbBbB/bkkbBkkb/BkybbykB/bBkkkkBb/BbkrykbB'],
+['The Guard Captain','The Long Grass','Blocks every hit from the front, so you have to get behind it.','...RR.../..RrrR../aaaooaaa/ahhoohha/kkkkkkkk/krrkkrrk/ahkookha/ahhoohha'],
+['The Burrower','Glowroot Caverns','You only see the ground bulge before it comes up under you.','..bbbb../.bbbbbb./bbkbbkbb/bbbppbbb/bbpPPpbb/bwbppbwb/wwkkkkww/wkwkkwkw'],
+['The First Mate','Drained Ocean','Fights on a tilting deck while the cannons fire at you.','.RRRRRR./RRwRRwRR/RRRRRRRR/akkkatta/akkkaTTa/aakaaaaa/aUwkwkUa/.UUUUUU.'],
+['Mudjaw','Rotting Marsh','Swallows a player whole, and you have to cut your way out.','.yL..Ly./LkLLLLkL/LLlLLlLL/LLLLLLLL/wkwkkwkw/RRppppRR/kwkwwkwk/LLLLLLLL'],
+['The Peakbreaker','Shattered Peaks','Smashes the floating islands, so you run out of places to stand.','.wwwwww./wwhwwhww/hhhhhhhh/kkkhhkkk/hkuhhukh/hhhgghhh/hkkkkkkh/hkwkkwkh'],
+['The Puppeteer','The Strangle','Grabs a player with vines and makes them attack their friends.','LlLLLLlL/lsssSSSl/LkksSkkL/lsssSSSl/LsssSSSL/lksSSskl/LskkkkSL/lLLllLLl'],
+['The Bellkeeper','Frozen Silence','When its bell rings, anyone who moves freezes solid.','...oo.../..yooS../.yooooS./.ykookS./.ykookS./yooooooS/kkkkkkkk/...ii...'],
+['The Mirage','Glass Desert','What you see isn\'t real, so you have to follow its footprints in the sand.','s.ssss.s/.ssSSss./sSSSSSSs/.kuSSuk./s.SSSS.s/.wwwwww./ww.ww.ww/.w.ww.w.'],
+['The Stitcher','The Rift','Sews the mobs you kill into something worse.','.PPPPPP./PPwwwwPP/PwwwwwwP/PkkwwkkP/PkrwwrkP/PwwwwwwP/PRkRkRkP/.wRwRwR.']];
+const tricks=['burn','guard','dig','deck','chomp','slam','sway','ring','mirage','stitch'];
+$('#minis').innerHTML=minis.map((m,i)=>`<li style="--do:${tricks[i]};--n:${i}"><div class="pit"><canvas class="face" aria-hidden="true"></canvas></div><div><h3>${m[0]}</h3><small>${m[1]}</small><p>${m[2]}</p></div></li>`).join('');
+$$('#minis .face').forEach((cv,i)=>face(cv,minis[i][3]));
+
+/* ---------- chapters and bosses ---------- */
+const acts=[
+['The Awakening','The portal, Ashen Forest, The Long Grass and Glowroot Caverns',[['The Harrow','You never see it, only the grass folding as it comes. Burn a clearing to make it show itself.','Drops the grapple hook, which gets you down into the drained sea.','s.s..s.s/sSssssSs/SwwwwwwS/wkkwwkkw/wkrwwrkw/SwwkkwwS/wSwSwSwS/s.S..S.s']]],
+['The Drowned World','Drained Ocean and Rotting Marsh',[['The Drowned King','The sea comes back during the fight. Climb the palace while the water rises behind you.','Drops the kingsail glider, which gets you up to the floating peaks.','o.o..o.o/oooooooo/TTTTTTTT/TkkTTkkT/TtkTTktT/TTTUUTTT/TUUUUUUT/UuUuUuUu']]],
+['The Swarm','Shattered Peaks and The Strangle',[['Mother Moth','Fought in the air. She flies at the brightest light, so throw a lantern and hit her while she chases it.','Drops the moth cloak, which hides your light and heat from the things in the ice.','w..aa..w/.waaaaw./waaaaaaw/akkaakka/krrkkrrk/akkaakka/waahhaaw/.whhhhw.']]],
+['The Long Silence','Frozen Silence and Glass Desert',[['The Choir','Many mouths and no eyes. Stay quiet, and ring the old bells to send it the wrong way.','Drops the tuning fork, which throws your voice somewhere else.','IIIIIIII/IkkIIkkI/IkkIIkkI/IIIIIIII/IIIkkIII/IIkkkkII/IIkkkkII/iIIIIIIi'],['The Glass Knight','Ten knights stand in the room, and one is real. Only the real one has a shadow.','Drops the mirror shield, which sends arrows and magic back. You need both drops to survive The Rift.','.iIIIIi./iIIIIIIi/IIIIIIII/IkkkkkkI/IkrIIrkI/IIIIIIII/iIkIIkIi/.iIIIIi.']]],
+['The Last Light','The Rift and the final lighthouse',[['The Last Keeper','Puts out every light you own, one by one. Win before the last one goes.','Drops the Keeper\'s lantern, which never runs out and can light the final lighthouse.','UUUUUUUU/UUUyyUUU/kkkkkkkk/ssssssss/syksskys/wwsSSsww/wwwkkwww/wwwwwwww']]]];
+const moves=['lurk','tide','flutter','sing','split','dark'];let nth=0;
+$('#acts').innerHTML=acts.map(a=>`<li><div><h3>${a[0]}</h3><p>${a[1]}</p></div><div>${a[2].map(b=>`<div class="boss" style="--do:${moves[nth]};--n:${nth}"><div class="pit ${moves[nth++]}"><canvas class="face" aria-hidden="true"></canvas></div><div><b class="n">${b[0]}</b><p>${b[1]}</p><em>${b[2]}</em></div></div>`).join('')}</div></li>`).join('');
+const bosses=acts.flatMap(a=>a[2]);$$('#acts .face').forEach((cv,i)=>face(cv,bosses[i][3]));
+
+/* ---------- boss armour ---------- */
+const gear=[
+['Harrow armour','Mobs can\'t see you in tall grass or crops.','Scythe','One swing hits everything around you.','Straw and bone armour with a scythe'],
+['Drowned armour','You breathe, see and mine underwater like you\'re on land.','Anchor','Throw it and it drags a mob back to you.','Green and gold sea armour with a crown and an anchor'],
+['Moth armour','You can double jump and take no fall damage.','Twin fangs','Every hit heals you a little.','Furry armour with moth wings and two fangs'],
+['Choir armour','You make no sound, and you see noisy mobs through walls.','Bell hammer','Slam the ground to throw mobs back.','Pale robes with a hollow mask and a bell hammer'],
+['Glass armour','When your health is low, a copy of you appears and mobs attack it instead.','Glass sword','Dash straight through a mob and cut it.','Glass plate armour with a glass sword'],
+['Keeper\'s armour','Light follows you, so mobs don\'t spawn close to you.','Lantern staff','Shoots a beam that burns mobs.','Blue lighthouse keeper coat and cap with a lantern staff']];
+$('#gear').innerHTML=gear.map(g=>`<li><button type="button" class="play" aria-label="${g[4]}. Show its power."><canvas width="36" height="44"></canvas></button><div><h3>${g[0]}</h3><p>${g[1]}</p><p><b>${g[2]}.</b> ${g[3]}</p></div></li>`).join('');
+const suits=$$('#gear canvas'),kit=[];
+/* p runs from 0 to 1 and plays the power of that set; 0 is the figure standing still */
+const pose=(n,p)=>{const k=kit[n],c=suits[n].getContext('2d'),q=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)},e=p>0&&p<1?Math.min(1,p/.22,(1-p)/.22):0;
+  let jump=0,wing=1,doll=k.cv;c.imageSmoothingEnabled=false;c.globalAlpha=1;q(0,0,36,44,k.bg);
+  if(n===3&&e){c.globalAlpha=e*.6;for(let y=5;y<40;y+=6)q(0,y,36,1,'#1f343c');
+    for(const [x,y,s] of [[27,13,0],[-1,7,.4],[27,28,.7]]){const r=Math.round((p*5+s)%1*5),w=9+2*r;c.globalAlpha=e*.85;q(x+1,y+1,7,7,'#8fe8cd');q(x+2,y+3,2,2,'#1a2a33');q(x+5,y+3,2,2,'#1a2a33');c.globalAlpha=e*(1-r/6);q(x-r,y-r,w,1,'#8fe8cd');q(x-r,y+8+r,w,1,'#8fe8cd');q(x-r,y-r,1,w,'#8fe8cd');q(x+8+r,y-r,1,w,'#8fe8cd')}}
+  if(n===5&&e){if(p<.32)for(const [x,y] of [[2,12],[1,27],[30,31]]){q(x,y,1,2,'#ff6a3d');q(x+3,y,1,2,'#ff6a3d')}
+    const r=9+Math.round(e*30);c.globalAlpha=.22;for(let y=-r;y<r;y++){const w=Math.round(Math.sqrt(r*r-y*y));q(24-w,6+y,w*2,1,'#ffe29a')}}
+  c.globalAlpha=1;q(0,40,36,4,k.gr);
+  if(n===2&&e){jump=Math.round(p<.16?p/.16*3:p<.32?3-(p-.16)/.16:p<.5?2+(p-.32)/.18*5:Math.max(0,7-(p-.5)/.38*7));wing=.55+.45*Math.abs(Math.cos(p*34));
+    for(const s of [.02,.34])if(p>s&&p<s+.16)for(const w of [-(p-s)*70,(p-s)*70])q(17+w,s>.1?37:39,3,1,'#fff6ee')}
+  if(n===4&&e){k.ghost||=tint(k.cv,'#e9fbff8c');k.sore||=tint(k.cv,'#ff1e0a70');if(p>.06&&p<.2)doll=k.sore;
+    const out=part(p,.2,.38)*11,gone=part(p,.6,.86);c.globalAlpha=.85*(1-gone)*part(p,.18,.24);for(let i=0;i<5;i++)c.drawImage(k.ghost,0,i*9,36,9,Math.round(-out+(i%2?-7:7)*gone),Math.round(i*9+gone*gone*12),36,9);c.globalAlpha=1}
+  q(k.ox+2+jump/2,40,13-jump,1,'#00000038');
+  c.globalAlpha=n?1:1-.8*e;
+  if(wing<1){const w=Math.round(10*wing);c.drawImage(doll,0,0,10,44,10-w,-jump,w,44);c.drawImage(doll,26,0,10,44,26,-jump,w,44);c.drawImage(doll,10,0,16,44,10,-jump,16,44)}else c.drawImage(doll,0,-jump);
+  c.globalAlpha=1;
+  if(n===0&&e){if(p>.26&&p<.76){const x=-10+(p-.26)/.5*56;q(x,12,9,9,'#2a1d22');q(x+1,21,7,20,'#2a1d22');q(x+4,15,1,2,'#ff6a3d');q(x+7,15,1,2,'#ff6a3d')}
+    for(let x=0;x<36;x++){const h=Math.round(e*(13+R(x,3)*15));q(x,41-h,1,h,['#c9a45c','#6b5530','#e0c27a'][x%3])}}
+  if(n===1&&e){const top=Math.round(44-e*44);q(0,top,36,44,'#3f8fd08c');q(0,top,36,1,'#bfe4fb');for(let i=0;i<7;i++){const y=42-(p*110+i*17)%42;if(y>top+1)q(3+i*5+Math.round(Math.sin(p*20+i)),y,i%2+1,i%2+1,'#e6f6ff')}}
+  if(n===4&&p>.5&&p<.62)for(let i=0;i<17;i++)q(i-1,12+i*1.4,3,1,'#ffffff')};
+{
+const K='#160e11',E='#ff6a3d',SK='#d9a27a',SD='#b57f5b';
+const suit=(n,bg,gr,ox,draw)=>{const cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=36;cv.height=44;
+const px=[],f=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(ox+x,8+y,w,h);if(k.length<8)for(let j=0;j<h;j++)for(let i=0;i<w;i++)px[(8+y+j)*36+ox+x+i]=k};
+const m=(x,y,w,h,k)=>{f(x,y,w,h,k);f(16-x-w,y,w,h,k)};
+const b=(x,y,w,h,p)=>{f(x,y,w,h,p[0]);f(x,y,1,h,p[1]);f(x+w-1,y,1,h,p[2])};
+draw(f,m,b);kit[n]={cv,bg,gr,ox,px}};
+
+suit(0,'#8f7446','#6b5530',6,(f,m,b)=>{const c=['#5a4030','#735440','#3f2b20'],s='#d9b76a',d='#a8834e',l='#f2dc9c',w='#f3e7dc',v='#c9b5a4';
+b(0,8,4,12,c);b(12,8,4,12,c);f(0,18,4,2,SK);f(12,18,4,2,SD);b(4,20,4,12,c);b(8,20,4,12,c);b(4,8,8,12,c);
+for(const y of [11,13,15])f(5,y,6,1,w);f(7,10,2,8,v);
+f(4,18,8,2,d);for(let x=4;x<12;x++)f(x,20,1,2+x%3,x%2?s:d);
+f(4,28,4,1,s);f(8,28,4,1,d);f(4,29,4,3,'#3a2920');f(8,29,4,3,'#2c1f18');
+f(-1,7,5,3,s);f(12,7,5,3,d);for(const [x,h] of [[-1,3],[0,1],[1,4],[2,2],[3,3]]){f(x,10,1,h,x%2?s:l);f(12+x+1,10,1,h,x%2?d:s)}
+f(3,8,10,2,s);for(let x=3;x<13;x++)f(x,10,1,x%3?1:2,x%2?l:d);
+b(4,0,8,8,[w,'#ffffff',v]);f(5,3,2,2,K);f(9,3,2,2,K);f(6,4,1,1,E);f(9,4,1,1,E);f(7,5,2,1,v);for(const x of [5,7,8,10])f(x,7,1,1,K);
+f(3,-1,10,2,s);f(3,1,1,5,d);f(12,1,1,5,d);f(4,-2,1,1,l);f(6,-3,1,2,l);f(9,-3,1,2,s);f(11,-2,1,1,d);
+f(16,-3,1,35,'#6b4a35');f(17,-3,1,35,'#4f3628');f(12,18,5,2,SD);f(16,-5,8,2,'#dfe6e9');f(22,-3,3,2,'#c3ced3');f(24,-1,2,2,'#a3b0b7');f(25,1,1,2,'#8a989f');f(16,-5,8,1,'#ffffff')});
+
+suit(1,'#4d7383','#c9a898',5,(f,m,b)=>{const t=['#3c8f7c','#63b7a2','#2a6a5c'],g='#c98a3c',l='#f0c874',n='#22394a',co='#e87f6f',cl='#f7b3a6',i='#8d9aa0',il='#c3ced3',id='#66747b';
+f(1,9,14,21,n);f(2,30,2,1,n);f(6,30,3,1,n);f(11,30,3,1,n);
+b(0,8,4,12,t);b(12,8,4,12,t);b(4,20,4,12,t);b(8,20,4,12,t);b(4,8,8,12,t);
+for(let y=10;y<18;y+=2)for(let x=5+(y/2)%2;x<11;x+=2)f(x,y,1,1,t[2]);
+f(4,8,8,1,g);f(7,9,2,9,g);f(7,12,2,2,co);f(4,18,8,2,g);f(4,18,8,1,l);f(7,18,2,2,l);
+f(4,25,4,2,g);f(8,25,4,2,g);f(5,25,2,1,l);f(9,25,2,1,l);f(4,30,8,2,'#1d4d43');f(0,16,4,1,g);f(12,16,4,1,g);f(0,18,4,2,SK);
+f(-1,7,5,3,co);f(-1,5,1,2,co);f(1,4,1,3,cl);f(3,6,1,1,co);f(0,7,1,1,cl);f(2,8,1,1,cl);
+f(12,7,5,3,g);f(12,7,5,1,l);f(13,6,1,1,'#eef3ee');f(15,6,1,1,'#eef3ee');f(14,9,1,1,'#eef3ee');
+b(4,0,8,8,t);f(5,3,6,3,'#0f2126');f(6,4,1,1,'#a8f5dc');f(9,4,1,1,'#a8f5dc');
+f(5,6,1,4,t[2]);f(7,6,1,5,t[0]);f(8,6,1,4,t[2]);f(10,6,1,3,t[0]);
+f(4,-2,8,2,g);f(4,-2,8,1,l);f(4,-4,1,2,l);f(7,-5,2,3,l);f(11,-4,1,2,l);f(7,-2,2,1,co);
+f(19,2,2,24,i);f(19,2,1,24,il);f(18,-3,4,1,i);f(18,1,4,1,i);f(18,-3,1,5,il);f(21,-3,1,5,id);f(16,5,8,1,il);f(16,6,8,1,id);
+f(15,25,10,2,i);f(15,26,10,1,id);f(14,22,2,4,il);f(24,22,2,4,id);f(13,22,1,1,il);f(26,22,1,1,id);f(12,18,9,2,SD)});
+
+suit(2,'#d3a99a','#8a6a66',10,(f,m,b)=>{const u=['#b9a69d','#d9cac0','#8b7b78'],k=['#5c4a4b','#75605f','#443637'],l='#efe4db',w='#8c625e',i='#b98a80',e='#5d3f3f';
+m(-8,3,6,3,w);m(-9,6,11,9,w);m(-8,15,9,4,w);m(-6,19,6,5,i);m(-4,24,3,3,i);m(-8,5,8,1,i);m(-9,14,10,1,e);m(-6,23,6,1,e);m(-9,6,1,8,e);m(-8,3,5,1,e);
+m(-7,7,5,5,'#efe4db');m(-6,8,3,3,K);m(-5,9,1,1,E);
+b(0,9,4,11,k);b(12,9,4,11,k);f(0,18,4,2,SK);f(12,18,4,2,SD);m(0,15,4,2,u[0]);
+b(4,20,4,12,k);b(8,20,4,12,k);b(4,8,8,12,k);f(5,14,6,1,u[0]);f(5,16,6,1,u[2]);f(5,18,6,1,u[0]);
+m(4,26,4,6,u[0]);m(4,26,4,1,l);m(4,31,4,1,u[2]);for(const x of [5,7])m(x,27,1,1,l);
+f(2,8,12,3,l);f(1,9,14,1,l);for(let x=2;x<14;x++)f(x,11,1,1+(x*3)%3+x%2,x%3?l:u[0]);
+b(4,0,8,8,u);f(4,0,8,1,l);m(5,3,2,2,K);m(5,3,1,1,E);f(7,6,2,1,u[2]);f(7,1,2,2,l);
+m(5,-3,1,3,e);m(4,-4,1,1,e);m(3,-5,1,1,e);m(4,-5,1,1,l);m(3,-4,1,1,l);
+m(1,20,2,1,e);m(1,21,2,5,'#fff6ee');m(1,26,1,2,'#fff6ee');m(2,21,1,5,'#c9b5a4')});
+
+suit(3,'#35525d','#dcf0f3',6,(f,m,b)=>{const c=['#93b8c4','#b9d6de','#6c93a0'],l='#eaf7f9',g='#d9a23f',h='#f7d583',d='#1a2a33';
+b(3,18,10,14,c);f(2,25,12,7,c[0]);f(2,25,1,7,c[1]);f(13,25,1,7,c[2]);b(4,8,8,12,c);
+f(7,9,2,23,l);f(5,13,1,18,c[2]);f(10,13,1,18,c[2]);f(2,30,12,1,g);f(2,31,12,1,h);
+b(0,8,4,9,c);b(12,8,4,9,c);f(-1,14,5,4,c[1]);f(12,14,5,4,c[0]);f(-1,17,5,1,g);f(12,17,5,1,g);f(0,18,3,2,d);
+f(3,8,10,2,l);f(4,10,8,1,c[1]);f(4,18,8,1,g);
+for(const x of [4,7,10]){f(x,19,2,2,g);f(x,19,1,1,h);f(x,21,2,1,h)}
+f(3,-1,10,9,c[0]);f(4,-2,8,1,c[0]);f(6,-3,4,1,c[1]);f(3,-1,1,9,c[1]);f(12,-1,1,9,c[2]);
+f(4,1,8,7,d);f(5,1,6,6,l);f(5,2,2,2,d);f(9,2,2,2,d);f(7,5,2,2,d);f(6,7,4,1,'#b9d6de');
+f(17,3,1,29,'#6b4a35');f(18,3,1,29,'#4f3628');f(12,18,6,2,d);
+f(17,-6,2,1,h);f(16,-5,4,2,g);f(15,-3,6,4,g);f(14,1,8,2,g);f(14,1,8,1,h);f(16,-5,1,6,h);f(20,-3,1,4,'#a87726');f(17,3,2,1,K)});
+
+suit(4,'#b9877a','#f2dfd2',6,(f,m,b)=>{const g=['#b5e0ea','#eefbff','#7fb6c4'],u=['#46545e','#5a6a75','#333e46'],w='#ffffff',d='#2c4450';
+b(0,8,4,12,u);b(12,8,4,12,u);b(4,20,4,12,u);b(8,20,4,12,u);b(4,8,8,12,u);
+b(4,8,8,9,g);f(8,10,3,6,g[2]);f(7,8,1,9,w);f(5,9,1,4,w);f(6,9,1,2,w);f(5,17,6,1,g[2]);f(6,18,4,1,g[0]);
+f(0,12,4,5,g[0]);f(0,12,1,5,w);f(3,12,1,5,g[2]);f(12,12,4,5,g[0]);f(15,12,1,5,g[2]);f(0,18,4,2,u[2]);
+b(4,22,4,3,g);b(8,22,4,3,g);m(5,20,2,2,g[2]);b(4,27,4,5,g);b(8,27,4,5,g);f(5,28,1,2,w);f(9,28,1,2,w);
+f(-1,7,5,4,g[0]);f(-1,7,5,1,w);f(-2,5,2,3,g[1]);f(-3,3,1,3,w);f(1,5,1,2,g[1]);f(3,8,1,3,g[2]);
+f(12,7,5,4,g[0]);f(12,7,5,1,w);f(16,5,2,3,g[2]);f(18,3,1,3,g[0]);f(14,5,1,2,g[0]);
+b(4,0,8,8,g);f(5,1,3,1,w);f(5,2,1,1,w);f(9,1,2,6,g[2]);f(4,3,8,2,d);f(6,3,1,1,E);f(9,3,1,1,E);f(7,5,2,2,d);
+f(7,-4,2,4,w);f(6,-2,1,2,g[0]);f(9,-2,1,2,g[2]);
+f(20,-5,2,20,g[0]);f(20,-5,1,20,w);f(22,-3,1,17,g[2]);f(20,-6,1,1,w);f(21,0,1,3,w);f(21,8,1,2,w);f(18,15,7,1,d);f(18,16,7,1,'#46545e');f(20,17,2,5,'#6b4a35');f(20,22,2,1,g[1]);f(12,18,9,2,u[2])});
+
+suit(5,'#3a262c','#6b4a48',6,(f,m,b)=>{const c=['#2f5670','#4a7793','#1f3c50'],y='#ffe29a',o='#c98a3c',a='#fff6d8',w='#f3e7dc',v='#d3c2b4';
+for(const r of [10,7])for(let y=-r;y<r;y++){const w=Math.round(Math.sqrt(r*r-y*y));f(18-w,-2+y,w*2,1,'#ffe29a26')}
+b(4,20,4,12,['#2a2226','#3a3035','#1c1619']);b(8,20,4,12,['#2a2226','#3a3035','#1c1619']);
+b(0,8,4,12,c);b(12,8,4,12,c);f(0,16,4,1,y);f(12,16,4,1,o);f(0,18,4,2,SK);
+b(4,8,8,12,c);b(3,19,10,10,c);f(7,20,2,9,c[2]);f(3,28,4,1,o);f(9,28,4,1,o);
+for(const y0 of [12,15])m(6,y0,1,1,y);f(4,18,8,1,'#4f3628');f(7,18,2,1,y);
+m(0,7,4,2,c[1]);m(0,9,4,1,y);f(4,8,2,4,c[1]);f(10,8,2,4,c[1]);
+b(4,0,8,8,[SK,'#e8b791',SD]);f(5,3,2,1,a);f(9,3,2,1,a);f(5,4,2,1,y);f(9,4,2,1,y);
+f(4,5,8,3,w);f(5,8,6,3,w);f(6,11,4,1,w);f(7,12,2,1,v);f(7,6,2,1,'#7a4038');f(11,5,1,3,v);f(10,8,1,3,v);f(7,4,2,1,SD);
+f(3,-1,10,2,c[0]);f(4,-3,8,2,c[0]);f(4,-3,8,1,c[1]);f(3,1,10,1,o);f(3,2,10,1,K);f(7,-2,2,2,y);
+f(3,21,3,1,K);f(3,22,3,3,a);f(3,22,1,3,o);f(5,22,1,3,o);f(3,25,3,1,K);
+f(17,2,1,30,'#6b4a35');f(18,2,1,30,'#4f3628');f(12,18,6,2,SD);
+f(16,-6,4,1,o);f(15,-5,6,1,K);f(15,-4,6,5,a);f(15,-4,1,5,K);f(20,-4,1,5,K);f(17,-3,2,3,'#ffffff');f(15,1,6,1,K);f(16,2,4,1,o)});
+}
+/* pictures that are on screen take turns; pointing at one, or tapping it, plays it right away */
+const turns=(box,show,len)=>{
+  const cards=[...box.children],open=new Set();let act=-1,since=0;
+  const near=new IntersectionObserver(es=>es.forEach(e=>{const i=cards.indexOf(e.target);if(e.isIntersecting)open.add(i);else open.delete(i)}),{threshold:.5});
+  const go=i=>{if(act>=0)show(act,0);act=i;since=performance.now()/1000};
+  cards.forEach((li,i)=>{show(i,0);near.observe(li);
+    li.addEventListener('pointerenter',()=>{if(!still&&act!==i)go(i)});
+    li.querySelector('button').addEventListener('click',()=>{if(still){show(i,.45);setTimeout(()=>show(i,0),2500)}else go(i)})});
+  run(box,t=>{if(t<0){act=-1;cards.forEach((_,i)=>show(i,0));return}
+    if(act>=0){const p=(t-since)/len;if(p<1)return show(act,Math.max(0,p));show(act,0);if(p<1.15)return}
+    const list=[...open].sort((a,b)=>a-b);if(list.length){act=list.find(i=>i>act)??list[0];since=t}});
+};
+turns($('#gear'),pose,3);
+
+/* ---------- structures, their items, and a chest you can open ---------- */
+const art={
+whistle:'................/................/.RR............./R..R............/R..R............/.RRkkkkkkkkkkkk./..kyyyyykkkyyyyk/.kyyooooookooook/.kyooooooooooSSk/.kyooookkoSkkkk./.kyooookkoSk..../.koooooooSSk..../..kooooSSSk...../...kkSSSkk....../.....kkk......../................',
+ship:'................/................/................/...UUUUUUUUU..../..UiiIIIIIIIU.../.UiIIIwIIIIIIU../.UiIIwwIwIIIIUUU/.UIIIwwIwwIIIUbo/.UIIwwwIwwwIIUbo/.UIIIIBIBIIIIUUU/.UIIbbbbbbbIIU../.UuuubbbbbuuuU../..UuuuuuuuuuU.../...UUUUUUUUU..../................/................',
+dry:'................/.BBBBBBBBBBBBBB./.ByyyyyyyyyyysB./.BysssssUsssrSB./.ByssssUuUsrRSB./.ByssssUuUrRsSB./.BysssUuurRssSB./.ByssUuirRuUsSB./.ByssUirRuuUsSB./.ByssUrRuuuUsSB./.ByssrRuuuuUsSB./.BysrRUUUUUssSB./.ByrRssssssssSB./.BsSSSSSSSSSSSB./.BBBBBBBBBBBBBB./................',
+cloud:'................/.....bbbbbb...../.....booooB...../....UUUUUUUU..../.....UiIIIU...../...UUiIIIIIUU.../..UiIIIIIIIIIU../..UiIIIwwIIIIU../..UIIIwwwwwIIU../..UIwwwwwwwwIU../..UIwwwwwwwwwU../..UIiwwwwwwiIU../..UIIiiiiiiIIU../..UIIIIIIIIIIU../...UUUUUUUUUU.../................',
+hush:'.......kk......./......koyk....../.......kk......./.....kkkkkk...../....kyooooSk..../...kyoooooSSk.../...kyoooooSSk.../...kyoooooSSk.../..kyooooooSSSk../..kyooooooSSSk../.kyoooooooSSSSk./.kkkkkkkkkkkkkk./....PppPPppP..../.....PppppP...../......PppP....../.......PP.......',
+twins:'................/................/........UUUUUUUU/........UiIIIIiU/........UIIIIIIU/........UUUwwUUU/........UIIwwIIU/kkkkkkkkUIIIIIIU/kobbbbokUIIIIIIU/kbbbbbbkUUUUUUUU/kkkyykkk......../kbbyybbk......../kbbbbbbk......../kbbbbbbk......../kkkkkkkk......../................',
+ink:'.............wwa/............wwaa/...........wwwa./..........wwwa../.........wwaa.../....kkkkwakk..../....kgggwggk..../....kkkkkkkk..../...kIiIIIIIIk.../..kIiIIIIIIIIk../..kIittttttTIk../..kIttttttTTIk../..kIttttttTTIk../..kIITTTTTTIIk../...kkkkkkkkkk.../................',
+clock:'.....kkkkkk...../...kkyyyyookk.../..kyywwkwwwook../.kywwwwkwwwwwok./.kywwwwkwwwwwok./kyywwwwkwwwwwook/kywwwwwkwwwwwwok/kykwwwwkRRRRwkok/kowwwwwwwwwwwwSk/koowwwwwwwwwwSSk/.kowwUUUUwwwwSk./.kowUUUUUUwwwSk./..koowywwwwSSk../...kkoowkSSkk.../.....kkkkkk...../................',
+ash:'...........ry.../..........b.r.../.........b....../........bb....../......kkkk....../....kkhhhhkk..../...khaahhgggk.../..khaahhhhgggk../..khahhhhggggk../..khhhRRRRgggk../..khhhhhgggggk../..kghhhgggggdk../...kggggggddk.../....kkddddkk..../......kkkk....../................',
+scare:'.....bbbbbb...../.....bBBBBb...../...bbbbbbbbbb.../.....ssssss...../.....skssks...../.....ssssss...../.....sksksk...../......RRRR....../yyllllllllllllyy/.yLlllLllLlllLy./....llLllLll..../....lllllLll..../....yLyyLyLy..../.......bB......./.......bB......./.......bB.......',
+paint:'................/...........bb.../..........bBb.../.....hhhhhBb..../...hh....bbhh.../..kkkkkkkkkkkk../..kttttttttttk../..kkkTtkkkkkkk../..kahTtahhhhgk../..kahTtahhhhgk../..kahttahhhhgk../..kahhahhhhhgk../..kahhhhhhhhgk../...kahhhhhhgk.../...kkkkkkkkkk.../................',
+bottle:'......bBB......./......bBB......./.....TTTTT....../......TtT......./......TtT......./.....TTtTT....../....TttttTT...../....TtwwwtT...../....TtwawtT...../....TtwwwtT...../....TtwawtT...../....TtwwwtT...../....TtrrrtT...../....TtttttT...../.....TTTTT....../................',
+pot:'.....w....w...../......w..w....../.....w....w...../................/.kkkkkkkkkkkkkk./kgoorooRoooloogk/kggggggggggggggk/.kkkkkkkkkkkkkk./.kdgddddddddddk./.kdgddddddddddk./.kdgddddddddddk./.kddddddddddddk./..kddddddddddk../...kkkkkkkkkk.../...k........k.../................',
+ladder:'..bbbbbbbbbbbb../..bSsSsSsSsSsB../..bsSsSsSsSsSB../..BBBBBBBBBBBB../...s........s.../...S........S.../..bbbbbbbbbbbb../...s........s.../...S........S.../..bbbbbbbbbbbb../...s........s.../...S........S.../..bbbbbbbbbbbb../...s........s.../...S........S.../...s........s...',
+perfume:'................/...pp.........../..pwpp........../..ppppPoooo...../...ppP....o...../.........ooo..../........PPPPP.../......PPipppPP../.....PpipppppPP./.....PipppppppP./.....PipppyyppP./.....PpppyyyypP./.....PppppyyppP./......PPppppPP../........PPPP..../................',
+globe:'.....UUUUUU...../...UUiIIIIIUU.../..UiiIIwIIIIIU../.UiiIIIIIIwIIIU./.UiIIwIIIIIIIIU./.UIIIIIRRIIIwIU./.UIwIIRRRRIIIIU./.UIIIRRRRRRIIIU./.UIIIwbbybwIIIU./.UIwwwbbBbwwwIU./..UwwwwwwwwwwU../...UUUUUUUUUU.../..kboooooooobk../..kbbbbbbbbbbk../..kkkkkkkkkkkk../................',
+hour:'..kkkkkkkkkkkk../..koyyyyyyyybk../..kkkkkkkkkkkk../...bUiIIIIIUb.../...bUissssIUb.../...bUssssssUb.../...b.UssssU.b.../...b..UssU..b.../...b..UisU..b.../...b.UiIsIU.b.../...bUiIIsIIUb.../...bUIssssIUb.../...bUssssssUb.../..kkkkkkkkkkkk../..koyyyyyyyybk../..kkkkkkkkkkkk..',
+pearl:'................/.....kkkkkk...../...kkrrrrPPkk.../..kyyrrrrPPPPk../.kyyrrrrRPPPPPk./.kyrrrrRRPPPPPk./kyrrrrRRPPPPPPPk/krrrrRRkkPPPPPPk/krrrrRRkkPPPPPPk/krrrRRrPPPPppPPk/.krRRrrPPPpppPk./.krRrrrPPPPpPPk./..krrrrPPPPPPk../...kkrrrPPPkk.../.....kkkkkk...../................',
+oil:'................/......kkkk....../......kbbk....../.....kkkkkk...../......kIik....../......kIik....../.....kIiIIk...../....kIiIIIIk..../...kI111111Ik.../...k11111112k.../..k1i11111122k../..k1i11111122k../..k1111111122k../...k11111122k.../....kkkkkkkk..../................',
+rope:'................/................/.....SSSSSS...../...SSssssssSS.../..SssSSSSSSssS../.SssS......SssS./.SsS........SsS./.SssS......SssS./..SssSSSSSSssS../.SSSssssssssSSS./.SssSSSSSSSSssS./..SssssssssssS../...SSSSSSSSSS.S./............SsS./.............SS./................',
+page:'................/...aaaaaaaaaa.../...awwwwwwwwa.../...awgggggwwa.../...awwwwwwwwa.../...awggggggwa.../...awwwwwwwwa.../...awgggRRwwa.../...awwwRRwwwa.../...awggggwwwa.../...awwwwwwwwa.../...awgggggwwa.../...awwwwwwwa..../...awwawwaa...../...aa.aa......../................',
+disc:'................/................/.....kkkkkk...../...kkddddddkk.../..kddhhddddddk../.kddhdddddddddk./.kdhddrrrrddddk./.kddddrkkrddddk./.kddddrkkrddhdk./.kddddrrrrdhddk./.kdddddddddhddk./..kddddddhhddk../...kkddddddkk.../.....kkkkkk...../................/................',
+charm:'.....SSSSSS...../....S......S..../...S........S.../...S........S.../....S......S..../.....S....S...../......SooS....../.....kkkkkk...../....kttttTTk..../....ktkkkkTk..../....ktkyykTk..../....ktkyykTk..../....ktkkkkTk..../....kTTTTTTk..../.....kkkkkk...../................',
+bread:'................/................/................/................/.........kkkk.../.......kkssSk.../.....kkssSssSk../....ksSssssSok../...kssssSsSook../..kssSssSSook.../..ksssSSSook..../..kSSSooook...../...kkkkkkk....../................/................/................',
+sun:'dddddddd/dwwwwwwd/dwwwwwwd/dwwkkwwd/dwwkkwwd/dwwwwwwd/dwwwwwwd/dddddddd',
+house:'..d.R.../.RR.RR../RRRdRRR./RR..RRRR/.hhkhhh./.hkkhkh./.hkkhhh./LhkkhhhL',
+chest:'BBBBBBBB/BbbbbbbB/BbbbbbbB/BBByyBBB/BbbyybbB/BbbbbbbB/BbbbbbbB/BBBBBBBB',
+map:'wwwwwwww/wllLiiiw/wlLLiiIw/wLlliIIw/wssspPkw/wsSsPPkw/wssSPkPw/wwwwwwww',
+fork:'....kk....kk..../...kwIk..kwIk.../...kiIk..kiIk.../...kiIk..kiIk.../...kiIk..kiIk.../...kiIk..kiIk.../...kiIk..kiIk.../...kiIk..kiIk.../...kiiIkkiIIk.../....kiiiiIIk..../.....kkiIkk...../......kiIk....../......kiIk....../......kiIk....../......kiIk....../.......kk.......',
+light:'..RRRR../..yyyy../...ww.../...RR.../..wwww../..RRRR../..wwww../.hhhhhh.',
+heart:'.rr..rr./rwrrrrrr/rwrrrrrr/rrrrrrrR/.rrrrrR./..rrrR../...rR.../........',
+quest:'..wwww../.ww..ww./.....ww./....ww../...ww.../...ww.../......../...ww...',
+diamond:'................/................/................/....kkkkkkkk..../...kiiittttTk.../..kiiwittttTTk../.kiiwitttttTTTk./.kkkkkkkkkkkkkk./.ktiittttttTTTk./..ktiitttttTTk../...ktitttTTTk.../....ktittTTk..../.....kttTTk...../......ktTk....../.......kk......./................',
+iron:'................/................/................/................/......kkkkkkkkk./.....kwwwwwwwik./....kwiiiiiiiak./...kwiiiiiiiahk./..kwiiiiiiiahhk./.kwwwwwwwwahhk../.kiaaaaaaahhk.../.kiaaaaaaahk..../.khhhhhhhhk...../.kkkkkkkkkk...../................/................',
+gold:'................/................/................/................/......kkkkkkkkk./.....kwyyyyyyyk./....kwyyyyyyyok./...kwyyyyyyyoSk./..kwyyyyyyyoSSk./.kwwwwwwwwoSSk../.kyoooooooSSk.../.kyoooooooSk..../.kSSSSSSSSk...../.kkkkkkkkkk...../................/................',
+scrap:'................/................/.......kkk....../.....kkhgPk...../....khhgPPgkk.../...khhgPggggPk../...khgPkggghPPk./..khhgkkPgghgPk./..khgPPPPggggPk./..kgPPgghhgPPk../...kPggghgPkk.../...kdPggPPdk..../....kddPddk...../.....kkkkk....../................/................'};
+const places=[
+['The Old Capital','A ruined city that takes days to explore.','Guard whistle','Blow it in The Hollow and a City Guard fights next to you for one minute.','whistle'],
+['The Ghost Fleet','Nine wrecks and one way in.','Ship in a bottle','Throw it in water for a ship with room for four. It goes back in the bottle when you\'re done.','ship'],
+['The Sunken Palace','It floods while you are inside.','Dry stone','Keeps water five blocks away, so you can build a dry room under the sea.','dry'],
+['The Moth Cathedral','Carved into a floating mountain.','Cloud jar','Puts a cloud under your feet in mid-air. It holds for five seconds.','cloud'],
+['The Quiet Monastery','You have to finish it without a sound.','Hush bell','Hang it in a room and every mob in there goes quiet, even villagers.','hush'],
+['The Mirror Palace','Some rooms only exist in reflections.','Twin chests','They come as a pair. What you put in one shows up in the other.','twins'],
+['The Library','Some of its books hold real clues.','Invisible ink','Write on a sign, and only Echo light shows the words.','ink'],
+['The Clocktower','It has a new layout every week, and a board for the fastest teams.','Storm clock','Hang it up and it tells you which event is coming next.','clock'],
+['Buried cabin','Only the chimney sticks out of the ash.','Ash bomb','Throw it down and the mobs around you lose you.','ash'],
+['Broken windmill','It still turns when there is no wind.','Field scarecrow','Put it in your field and nobody can trample your crops.','scare'],
+['Miners\' camp','The lamps are on, but nobody is there.','Glow paint','Makes any block give off light, and the block still looks the same.','paint'],
+['Stranded lifeboat','They rowed until there was no sea left.','Message bottle','Write a note, throw it in the sea, and it washes up next to another player.','bottle'],
+['Sunken house','You get in through the roof.','Big pot','Cook one stew and your whole team can eat from it.','pot'],
+['Giant nest','Full of things the bird stole. Be gone before it\'s back.','Rope ladder','Drop it off an edge and it unrolls all the way down.','ladder'],
+['Overgrown greenhouse','The door grows shut behind you.','Bloom perfume','Spray it on and animals follow you home.','perfume'],
+['Frozen watchtower','The guards inside thaw if your lantern gets too close.','Snow globe','Shake it and it snows over your base until morning.','globe'],
+['Buried caravan','It only shows up after a storm.','Hourglass','Put it next to your furnaces and they run twice as fast until the sand runs out.','hour'],
+['Broken portal','It goes somewhere. Don\'t ask where.','Swap pearl','Throw it at a mob and you two switch places.','pearl']];
+{const card=(p,i)=>`<li data-place="${i}"><h3>${p[0]}${i>7?`<small>${biomes[i-8][1]}</small>`:''}</h3><p>${p[1]}</p><div class="find"><span class="slot"><canvas aria-hidden="true"></canvas></span><p><b>${p[2]}</b>${p[3]}</p></div></li>`;
+$('#dungeons').innerHTML=places.slice(0,8).map(card).join('');$('#nooks').innerHTML=places.slice(8).map((p,i)=>card(p,i+8)).join('');
+$$('.slot canvas').forEach((cv,i)=>face(cv,art[places[i][4]]))}
+const found=new Set((keep('items')||'').split(',').filter(x=>/^\d+$/.test(x)&&+x<places.length).map(Number));
+const stash=()=>{$$('[data-place]').forEach(li=>li.classList.toggle('got',found.has(+li.dataset.place)));$('#tally').textContent=`You found ${found.size} of ${places.length} new items.`};stash();
+{
+const oils=[['glowroot','#8fe8cd','#3c8f7c'],['ember','#ff6a3d','#a8320f'],['frost','#dcf0f3','#93b8c4'],['moth','#ffe29a','#c98a3c'],['tide','#5d93b1','#2c4a5e'],['echo','#b9a69d','#8b7b78']];
+const blocks=[[0,'ashwood'],[3,'saltstone'],[5,'windstone'],[6,'strangler wood'],[7,'silent ice'],[8,'mirror glass'],[9,'riftstone']];
+const some=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),any=l=>l[some(0,l.length-1)],luck=p=>Math.random()<p;
+const pic=(key,more)=>{const cv=document.createElement('canvas');face(cv,art[key],more);return cv};
+const dig=()=>{const out=[],put=(n,what,cv)=>out.push({text:/^a /.test(what)?what:`${n} ${what}${n>1&&what==='diamond'?'s':''}`,n,cv});
+  if(luck(.07))put(1,'a netherite scrap',pic('scrap'));if(luck(.35))put(some(1,3),'diamond',pic('diamond'));if(luck(.6))put(some(2,6),'gold',pic('gold'));put(some(3,9),'iron',pic('iron'));
+  const oil=any(oils);put(some(1,3),oil[0]+' oil',pic('oil',{1:oil[1],2:oil[2]}));
+  if(luck(.75)){const b=any(blocks),cv=document.createElement('canvas');lay(cv,q=>skin[b[0]*2+1][q]);put(some(6,20),b[1],cv)}
+  if(luck(.6))put(some(2,7),'rope',pic('rope'));if(luck(.5))put(some(1,4),'bread',pic('bread'));
+  if(luck(.35))put(1,'a diary page',pic('page'));if(luck(.12))put(1,'a music disc',pic('disc'));if(luck(.14))put(1,'a recall charm',pic('charm'));
+  return out};
+const tiny=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001001001001','111101111101111','111101111001111'];
+const tc=$('#trunk').getContext('2d'),sc=$('#slots').getContext('2d');sc.imageSmoothingEnabled=false;let roll=null,miss=0,before=-1;
+const count=(s,n,x,y)=>{const d=String(n);for(const [e,z,f] of [[-1,3,'#2b1d22'],[0,1,'#ffffff']])[...d].forEach((g,j)=>[...tiny[g]].forEach((v,b)=>{if(v>0)s(x-(d.length-j)*4+b%3+e,y+Math.floor(b/3)+e,z,z,f)}))};
+const hoard=now=>{const t=Math.max(0,now),T=!roll?-1:now<0?99:t-roll.since,o=part(T,.16,.46),up=Math.round(o*9),X=6+(!roll&&now>=0&&t%4.5<.45?Math.round(Math.sin(t*42)):0);
+  const q=(x,y,w,h,f)=>{tc.fillStyle=f;tc.fillRect(Math.round(x),Math.round(y),w,h)},s=(x,y,w,h,f)=>{sc.fillStyle=f;sc.fillRect(x,y,w,h)};
+  /* the chest: light first, then the lid, the dark inside and the front */
+  tc.clearRect(0,0,44,40);q(4,38,36,2,'#2b1d2230');
+  const ly=11-up,lh=up>4?8:9-Math.round(o*3),glow=roll&&roll.hot?'255,106,61':'255,214,120';
+  q(X,ly,32,21-ly,'#1a1114');
+  if(up>4){q(X+1,ly+1,30,lh-1,'#4a3122');q(X+1,ly+1,30,1,'#a9754a');for(const x of [9,20])q(X+x,ly+2,1,lh-2,'#38241a')}
+  else{q(X+1,ly+1,30,lh-1,'#8a5c38');q(X+1,ly+1,30,1,'#b98455');q(X+1,ly+lh-1,30,1,'#6b4428');for(const x of [4,25])q(X+x,ly+1,3,lh-1,'#5c4f50'),q(X+x,ly+1,1,lh-1,'#8b7b78')}
+  if(up){const deep=20-ly-lh;for(let i=0;i<deep;i++)q(X+1,20-i,30,1,`rgba(${glow},${((1-i/deep)**1.4*(.8+.12*Math.sin(t*5+i))).toFixed(2)})`);
+    for(let i=0;i<7;i++){const k=(t*.7+i/7)%1;q(X+4+R(i,4)*24+Math.sin(k*6+i)*2,17-k*17,1,1,`rgba(${glow},${((1-k)*o).toFixed(2)})`)}}
+  q(X,20,32,18,'#1a1114');q(X+1,21,30,16,'#7a4f30');for(const y of [21,26,32])q(X+1,y,30,1,y>21?'#5c3a22':'#a9754a');
+  for(const [x,y] of [[9,22],[21,22],[14,27],[24,27],[7,33],[18,33]])q(X+x,y,1,y===22?4:5-(y>30),'#5c3a22');
+  for(const x of [4,25]){q(X+x,21,3,16,'#5c4f50');q(X+x,21,1,16,'#8b7b78')}
+  const by=up?21:17;q(X+13,by,6,7,'#1a1114');q(X+14,by+1,4,5,'#ffe29a');q(X+14,by+4,4,2,'#c98a3c');q(X+15,by+3,2,2,'#1a1114');
+  /* the slots, with the loot dropping in one by one */
+  for(let i=0;i<27;i++){const x=i%9*18,y=Math.floor(i/9)*18;s(x,y,18,18,'#fff7f0');s(x,y,17,17,'#8f7266');s(x+1,y+1,16,16,'#c9ad9f')}
+  if(roll)roll.items.forEach((it,k)=>{const p=part(T,.42+k*.08,.64+k*.08);if(!p)return;const x=it.slot%9*18+1,y=Math.floor(it.slot/9)*18+1,z=Math.round(16*(p+.35*Math.sin(p*Math.PI)));
+    if(it.hot)s(x,y,16,16,now<0||Math.sin(t*5)>0?'#ff6a3d':'#ff8a5f');
+    sc.drawImage(it.cv,x+8-z/2,y+8-z/2,z,z);if(p<1||it.n<2)return;
+    count(s,it.n,x+16,y+10)})};
+hoard(-1);run($('#structures'),hoard,20);
+/* the item is in most chests, and never missing three times in a row */
+$('#open').addEventListener('click',()=>{const left=[...places.keys()].filter(i=>!found.has(i)),i=any((left.length?left:[...places.keys()]).filter((x,_,l)=>l.length<2||x!==before)),hot=miss>1||luck(.55),fresh=hot&&!found.has(i),items=dig(),free=[...Array(27).keys()];
+  miss=hot?0:miss+1;before=i;const words=items.map(x=>x.text).filter(Boolean);if(hot)items.push({n:1,hot,cv:pic(places[i][4])});
+  for(const it of items)it.slot=free.splice(some(0,free.length-1),1)[0];
+  const now=roll={items,hot,since:performance.now()/1000};if(fresh){found.add(i);keep('items',[...found].join())}
+  $('#open span').textContent='Open another chest';$('#spot').textContent=places[i][0];$('#haul').textContent='';if(still)hoard(-1);
+  setTimeout(()=>{stash();if(fresh)earn('found');if(found.size===places.length)earn('all');if(roll!==now)return;
+    $('#haul').innerHTML=(hot?`<b>${fresh?'New item':'You already have this one'}: ${places[i][2]}!</b>`:'<b>No new item this time.</b>')+`You also got ${words.slice(0,-1).join(', ')} and ${words.at(-1)}.`},still?0:460+items.length*80)});
+}
+
+/* ---------- statues: the boss armour in stone, with a cloth stretched over it ---------- */
+{
+$('#plaza').innerHTML=bosses.map(b=>`<li><button type="button" class="play" aria-label="Lift the cloth: ${b[0]}"><canvas width="36" height="60"></canvas></button><h3>${b[0]}</h3><p><span>Nobody yet</span><b>Your name here?</b></p></li>`).join('');
+const spawn=$$('#plaza canvas'),rock=['#3f3c43','#5b5860','#77747b','#939097','#afacb2','#cbc8cc'];
+const made=kit.map(({px},n)=>{const cv=document.createElement('canvas'),c=cv.getContext('2d'),top=[],hull=[],line=[];cv.width=36;cv.height=44;
+  px.forEach((k,i)=>{const x=i%36,y=Math.floor(i/36),v=parseInt(k.slice(1),16),l=((v>>16)*.3+(v>>8&255)*.59+(v&255)*.11)/255;c.fillStyle=y>24&&R(x>>1,y>>1,n)>.88?'#76855a':rock[Math.min(5,Math.floor(l*6.2))];c.fillRect(x,y,1,1);top[x]??=y});
+  top.forEach((y,x)=>{while(hull.length>1){const [p,q]=hull.slice(-2);if((q[1]-p[1])*(x-p[0])<(y-p[1])*(q[0]-p[0]))break;hull.pop()}hull.push([x,y])});
+  hull.slice(1).forEach((q,i)=>{const p=hull[i];for(let x=p[0];x<=q[0];x++)line[x]=Math.round(p[1]+(q[1]-p[1])*(x-p[0])/(q[0]-p[0]))});
+  return {cv,line}});
+/* p runs from 0 to 1: the cloth drops, the names show, and the cloth goes back up */
+const unveil=(n,p)=>{const {cv,line}=made[n],c=spawn[n].getContext('2d'),q=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)},x0=kit[n].ox-3,off=p<=0||p>=1?0:p<.13?(p/.13)**2:p>.92?((1-p)/.08)**.5:1;
+  spawn[n].closest('li').classList.toggle('open',off>.6);
+  ['#62abe9','#76b8ee','#8ac4f1','#9ecff4','#b2daf6','#c5e4f8','#d6edf9'].forEach((k,i)=>q(0,i*7,36,7,k));
+  for(let x=0;x<36;x++){const a=x+n*36;q(x,41-3*Math.sin(a*.09)-1.4*Math.sin(a*.23),1,20,'#8ab6b4');q(x,47-2*Math.sin(a*.07+2),1,14,'#6ba36f');q(x,54,1,6,'#8a5f3e');q(x,54,1,R(a,9)<.4?3:2,R(a,4)<.3?'#55a53a':'#6cbf4b');if(R(a,6)>.7)q(x,57+R(a,7)*2,1,1,'#744d31')}
+  q(x0-2,52,26,3,'#77777d');q(x0-2,52,26,1,'#a0a0a5');q(x0,44,22,8,'#8d8d92');q(x0,44,1,8,'#a6a6ab');q(x0+21,44,1,8,'#6f6f75');q(x0-1,42,24,2,'#a8a5aa');q(x0-1,43,24,1,'#77777d');
+  q(x0+4,46,14,5,'#2f2c33');if(off===1){q(x0+5,47,4,1,'#ffe29a');q(x0+10,47,3,1,'#ffe29a');q(x0+14,47,3,1,'#ffe29a');q(x0+5,49,7,1,'#c98a3c')}
+  c.drawImage(cv,0,2);
+  line.forEach((y,x)=>{const hem=43+(R(x>>1,n,2)<.5?1:0),top=Math.round(y+1+(hem-3-y)*off);q(x,top,1,hem-top,['#7a1f08','#8f260a','#a5300d'][Math.floor(R(x>>1,n,3)*3)]);q(x,top,1,1,'#dc5324');if(!off&&hem-top>16)q(x,31,1,1,'#ffe29a')});
+  if(off===1)for(let i=0;i<16;i++){const k=(p-.13)*2.4-R(i,n)*.35;if(k>0&&k<1)q(18+(R(i,n+3)-.5)*40*Math.sqrt(k),16-Math.sin(k*2.6)*16*R(i,n+5)+k*k*34,1,1,['#ff6a3d','#ffe29a','#8fe8cd','#ffffff'][i%4])}};
+turns($('#plaza'),unveil,5);
+}
+
+/* ---------- achievements: name, how to get it, picture, and where it already works on this page ---------- */
+const deeds=[
+['Explore',[
+ ['familiar','This looks familiar','Step into The Hollow for the first time.',art.sun,'#top'],
+ ['','Home sweet ruin','Find the ruined copy of your own base.',art.house],
+ ['found','Lost and found','Find your first new item in a structure.',art.chest,'#structures'],
+ ['','Night swim','Be on the seabed when the ghost tide comes back, and live.',mobs[9][3]],
+ ['','Don\'t look down','Jump from one floating island to the next.',mobs[15][3]],
+ ['','Grand tour','Visit all 10 biomes.',art.map]]],
+['Fight',[
+ ['','It\'s not me, it\'s you','Beat your own Echo.',mobs[0][3]],
+ ['','Small problem','Beat a mini-boss.',minis[1][3]],
+ ['','Spat out','Get swallowed by Mudjaw and cut your way out.',minis[4][3]],
+ ['','Big problem','Beat one of the six big bosses.',bosses[0][3]],
+ ['','Best dressed','Wear a full set of boss armour.',bosses[1][3]],
+ ['','Who needs friends?','Beat a big boss all alone.',bosses[4][3]]]],
+['Stay quiet',[
+ ['shh','Shhh','Walk past a Listener without a sound.',listener,'#voice'],
+ ['','Bad karaoke','Wake up five Listeners at once and get away.',art.disc],
+ ['','Look over there','Send a Listener the wrong way with the tuning fork.',art.fork],
+ ['','Don\'t move','Stand still while the Bellkeeper\'s bell rings.',minis[7][3]],
+ ['','I counted six','Get away from a field with six Scarecrows.',mobs[5][3]],
+ ['','Not one word','Finish the Quiet Monastery.',art.hush]]],
+['Collect',[
+ ['hound','Good boy','Tame a Hollow Hound.',mobs[1][3],'#creatures'],
+ ['','Jackpot','Find a netherite scrap in a chest.',art.scrap],
+ ['','You\'ve got mail','Get an answer to a message bottle.',art.bottle],
+ ['','Dear diary','Fill in every page of your diary.',art.page],
+ ['heads','Headhunter','Hang all 24 mob heads on one wall.',mobs[10][3],'#creatures'],
+ ['all','One of everything','Find all 18 structure items.',art.twins,'#structures']]],
+['Together',[
+ ['lights','Keep the lights on','Light your first lighthouse.',art.light,'#lighthouses'],
+ ['','Can you hear me?','Find a friend after their voice cuts out.',mine],
+ ['','Open for business','Sell something in a Hollow town.',mobs[2][3]],
+ ['','Room for one more','Sail one bottle ship with four players.',art.ship],
+ ['','Nobody left behind','Beat a big boss without anyone dying.',art.heart],
+ ['','All twelve','Light every lighthouse.',bosses[5][3]]]]];
+const list=deeds.flatMap(g=>g[1]),here=new Map(list.filter(d=>d[0]).map(d=>[d[0],d])).set('behind',['behind','Behind you','',mobs[0][3]]);
+$('#deeds').innerHTML=deeds.map(([g,l])=>`<section><h3>${g}</h3><ol>${l.map(d=>`<li${d[0]?` data-deed="${d[0]}"`:''}><span class="frame"><canvas aria-hidden="true"></canvas></span><div><b>${d[1]}</b><p>${d[2]}</p>${d[4]?`<a href="${d[4]}" aria-label="Get ${d[1]} on this page">Get it here</a><em>You got it!</em>`:''}</div></li>`).join('')}</ol></section>`).join('');
+$$('#deeds canvas').forEach((cv,i)=>face(cv,list[i][3]));
+$('#secrets ol').innerHTML=[1,2,3,4,5,6].map(i=>`<li${i===1?' data-deed="behind"':''}><span class="frame"><canvas aria-hidden="true"></canvas></span></li>`).join('');
+$$('#secrets canvas').forEach(cv=>face(cv,art.quest));
+const done=new Set((keep('deeds')||'').split(',').filter(x=>here.has(x))),queue=[];let busy=false;
+const mark=()=>{$$('[data-deed]').forEach(li=>li.classList.toggle('won',done.has(li.dataset.deed)));const s=done.has('behind');
+  $('#score').textContent=`You have ${done.size} of ${list.length+6}.`;$('#reset').hidden=!done.size;face($('#secrets canvas'),s?mobs[0][3]:art.quest);
+  $('#hint').innerHTML=s?'You found the secret one on this page: <b>Behind you</b>. The other five are waiting in The Hollow.':'Six are secret. We won\'t tell you what they are, but one of them is hidden on this page.'};mark();
+const cheer=()=>{const d=here.get(queue.shift()),box=$('#award');busy=!!d;if(!d)return;face(box.querySelector('canvas'),d[3]);box.querySelector('b').textContent=d[1];box.classList.add('up');
+  setTimeout(()=>{box.classList.remove('up');setTimeout(cheer,500)},4200)};
+const earn=id=>{if(done.has(id))return;done.add(id);keep('deeds',[...done].join());mark();queue.push(id);if(!busy)cheer()};
+if(got.size===mobs.length)earn('heads');
+/* starting over deletes everything someone found here, so it takes a second click */
+let sure;const calm=()=>{clearTimeout(sure);sure=0;$('#reset').textContent='Start over'};
+$('#reset').addEventListener('click',e=>{if(!sure){e.currentTarget.textContent='Click again to delete all your progress';sure=setTimeout(calm,4000);return}
+  calm();done.clear();found.clear();keep('deeds','');keep('items','');$('#again').click();echo=0;met=false;mark();stash();if(still)paint(-1)});
+
+/* ---------- lighthouses ---------- */
+$('#light').innerHTML=[['Lit',64,'The dark stops hurting you, and nothing spawns inside the light.'],['Fuelled',128,'Travel between fuelled lighthouses in seconds.'],['Town',192,'Build a town, open a shop and talk to other towns over the radio.'],['Restored',256,'Grass grows, the sky clears and the colour comes back for good.']].map(l=>`<li><h3>${l[0]}</h3><div class="bar"><span style="--w:${l[1]/2.56}%">${l[1]} blocks</span></div><p>${l[2]}</p></li>`).join('');
+/* the living coast grows out from the lighthouse, block by block, while you scroll */
+const revive=$('#revive'),[ruined,healed]=revive.children,rows=$$('#light li');let span=1,cell=1;
+const regrow=()=>{const box=revive.getBoundingClientRect(),seen=part((innerHeight*.9-box.top)/(innerHeight*.62)),q=still?.5:seen,cx=(span-1)/2+17.5,r=(Math.hypot(Math.max(cx,span-cx),25)+3)*q**1.3,right=[],left=[];
+  for(let y=0;y<H;y++){const h=r*r-(y+.5-20)**2;if(h<=0)continue;const w=Math.max(.5,Math.sqrt(h)+R(y,4)*3-1.5),a=Math.round(cx-w)*cell+'px ',b=Math.round(cx+w)*cell+'px ';right.push(b+y*cell+'px',b+(y+1)*cell+'px');left.unshift(a+(y+1)*cell+'px',a+y*cell+'px')}
+  healed.style.clipPath=right.length?`polygon(${right.concat(left)})`:'inset(50%)';
+  rows.forEach((li,i)=>li.style.setProperty('--f',still?1:part(q*4-i)));if(seen===1&&box.bottom>0)earn('lights')};
+new ResizeObserver(()=>{[span,cell]=fill(revive,[[ruined,true,true],[healed,false,true]]);regrow()}).observe(revive);
+
+/* ---------- how far your voice carries ---------- */
+const field=$('#field'),ring=$('#ring'),spots=[[-9,-6.5],[14,-9],[-17,12],[19,12],[-36,-14],[33,-24],[-30,27],[50,18]];
+const loud=[['Silent',0],['Whisper',12,'Whispering'],['Talk',24,'Normal talking'],['Shout',48,'Shouting']];
+const ice=$('#ice').getContext('2d');for(let x=0;x<60;x++)for(let y=0;y<38;y++){const r=R(x>>1,y>>1,3)*.6+R(x,y,8)*.4;ice.fillStyle=r<.35?'#5b808d':r>.68?'#6f95a2':'#658b98';ice.fillRect(x,y,1,1)}
+const you=document.createElement('canvas');you.className='ear you';face(you,mine);field.append(you);
+const ears=spots.map(()=>{const cv=document.createElement('canvas');cv.className='ear';face(cv,listener);field.append(cv);return cv});
+$('fieldset').innerHTML=loud.map((l,i)=>`<label><input type="radio" name="loud" id="loud-${i}" value="${i}"${i===2?' checked':''}>${l[0]}</label>`).join('');
+const hear=i=>{const r=loud[i][1];let n=0;ring.style.width=r*2/1.2+'%';ring.style.visibility=r?'visible':'hidden';
+  spots.forEach(([x,y],k)=>{const far=Math.hypot(x,y),up=r>0&&far<=r,m=up?Math.max(9.6,far*.62)/far:1;n+=up;ears[k].className=up?'ear up':'ear';ears[k].style.left=50+x*m/1.2+'%';ears[k].style.top=50+y*m/.75+'%'});
+  $('#heard').textContent=r?`${loud[i][2]} reaches ${r} blocks. ${n} of ${spots.length} Listeners heard you.`:'You make no sound at all. You can walk right past them.'};
+$('fieldset').addEventListener('change',e=>{hear(+e.target.value);if(e.target.value==='0')earn('shh')});hear(2);
+
+for(const s of ['#minis','#acts','#field'])run($(s),()=>{});
+
+/* ---------- the fire above the vote ---------- */
+{
+const fire=$('#fire'),c=fire.getContext('2d'),tall=14,hot=13,coal=['','#3d1711','#57200f','#7a240c','#8f260a','#a5300d','#b83b12','#cc481b','#dc5324','#ea5c2e','#f56537','#ff6a3d','#ff6a3d','#ff6a3d'];let n=0,heat=[];
+const burn=()=>{for(let y=1;y<tall;y++)for(let x=0;x<n;x++){const r=Math.floor(Math.random()*3);heat[(y-1)*n+(x-r+1+n)%n]=Math.max(0,heat[y*n+x]-(Math.random()<.8?1:0)-(r===2?1:0))}};
+const show=()=>{c.clearRect(0,0,n,tall);for(let i=0;i<heat.length;i++)if(heat[i]){c.fillStyle=coal[heat[i]];c.fillRect(i%n,Math.floor(i/n),1,1)}};
+new ResizeObserver(()=>{const w=Math.max(30,Math.round(fire.clientWidth/fire.clientHeight*tall));if(w===n)return;n=fire.width=w;fire.height=tall;heat=new Uint8Array(n*tall).fill(hot,n*(tall-1));for(let i=0;i<30;i++)burn();show()}).observe(fire);
+run(fire,t=>{if(t>=0)burn();show()},12);
+}
+
+/* ---------- menu, copy button and the animation switch ---------- */
+const bar=$('.links'),links=[...bar.querySelectorAll('a:not(.sun)')];
+const watch=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const now=links.find(a=>a.hash==='#'+e.target.id);if(!now&&e.target.id!=='top')return;
+  for(const a of links)if(a===now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+  bar.scrollTo({left:now?now.offsetLeft-(bar.clientWidth-now.offsetWidth)/2:0,behavior:still?'auto':'smooth'})}),{rootMargin:'-40% 0px -59% 0px'});
+$$('#top,main>section').forEach(s=>watch.observe(s));
+let due=false;const scrolled=()=>{due=false;$('#read').style.transform=`scaleX(${part(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))})`;regrow()};
+addEventListener('scroll',()=>{if(!due){due=true;requestAnimationFrame(scrolled)}},{passive:true});
+$('#copy').addEventListener('click',async()=>{const link=location.origin+location.pathname;try{await navigator.clipboard.writeText(link);say('Link copied. Send it to a friend!')}catch{say(link)}});
+const motion=$('#motion'),name=()=>{motion.title=still?'Turn animations on':'Turn animations off';motion.setAttribute('aria-label',motion.title)};name();
+motion.addEventListener('click',()=>{still=!still;keep('motion',still?'off':'on');document.documentElement.classList.toggle('still',still);name();if(still)for(const m of moving.values())m.draw(-1);regrow();say(still?'Animations are off':'Animations are on')});
+}
+</script>
+</body>
+</html>

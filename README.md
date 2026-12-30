@@ -29,5 +29,6 @@ If the page says that something is broken, the last change is missing a quote or
 | `plan.js` | Every text about the year: months, choices, winners, ideas, dimensions and rules |
 | `index.html`, `site/page.js`, `site/style.css` | The page |
 | `site/world.js`, `site/icons.js` | The pixel world and the small pictures |
+| `hollow/` | The page about The Hollow, our first new dimension. [Open it here](https://tanqwolfer.github.io/void-smp-roadmap/hollow/) |
 
 This is a fan project. It has nothing to do with Mojang or Microsoft, and all the pictures are drawn by the page itself.
